@@ -11,7 +11,7 @@
   --y-color-btn: var(--y-color-secondary);
   --y-color-btn-color: var(--y-color-txt-white);
   --y-color-btn-hover: var(--y-color-secondary-dark);
-  --y-color-bg: var(--y-color-header-footer);
+  --y-color-bg: #F8F7F4;
   --y-color-txt: #000000;
   --y-color-txt-white: #ffffff;
   --y-color-shadow: 0px 0px 5px 0px #00000040;

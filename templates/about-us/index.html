@@ -29,77 +29,89 @@
 <body>
   <y-navbar></y-navbar>
 
-  <main class="special-bg">
-    <div class="container y-u-max-w-1200 y-u-mx-auto y-u-py-40">
+  <main>
+    <section class="about-section">
+      <div class="container y-u-max-w-1200 y-u-mx-auto">
+        <!-- Top Section: Text & Cards -->
+        <div class="about-grid">
+          
+          <!-- Text Content (Right) -->
+          <div class="about-text-content">
+            <h2 class="section-title">من نحن</h2>
+            <p class="section-desc">
+              نحن شركة رائدة في مجال تأجير العمالة المؤقتة، نوفر حلول توظيف مرنة واحترافية للشركات والمؤسسات في مختلف القطاعات.
+            </p>
+            <p class="section-desc">
+              بخبرة تمتد لسنوات عديدة، نفخر بتقديم خدمات عالية الجودة تساعد عملاءنا على تحقيق أهدافهم التشغيلية بكفاءة وفعالية.
+            </p>
+            <p class="section-desc">
+              نمتلك قاعدة بيانات واسعة من العمال المؤهلين والمدربين في مختلف المجالات، مما يضمن لك الحصول على الكفاءات المناسبة لاحتياجاتك.
+            </p>
+          </div>
 
-      <section class="about-hero">
-        <h1 class="section-title">من نحن</h1>
-        <div class="about-image">
-          <img src="../../assets/about.png" alt="فريق يمامة" />
+          <!-- Cards (Left) -->
+          <div class="about-cards">
+            <!-- Vision -->
+            <div class="info-card">
+              <div class="card-icon">
+                <i class="fa-solid fa-bullseye"></i>
+              </div>
+              <div class="card-text">
+                <h3>رؤيتنا</h3>
+                <p>أن نكون الخيار الأول والأكثر موثوقية في مجال تأجير العمالة المؤقتة في المنطقة</p>
+              </div>
+              
+            </div>
+
+            <!-- Values -->
+            <div class="info-card">
+              <div class="card-icon">
+                <i class="fa-regular fa-heart"></i>
+              </div>
+              <div class="card-text">
+                <h3>قيمنا</h3>
+                <p>نلتزم بالنزاهة والشفافية والاحترافية في كل تعاملاتنا مع عملائنا وشركائنا</p>
+              </div>
+              
+            </div>
+
+            <!-- Mission -->
+            <div class="info-card">
+              <div class="card-icon">
+                <i class="fa-regular fa-lightbulb"></i>
+              </div>
+              <div class="card-text">
+                <h3>مهمتنا</h3>
+                <p>تقديم حلول توظيف مبتكرة ومرنة تساعد الشركات على تحقيق أهدافها بكفاءة</p>
+              </div>
+              
+            </div>
+          </div>
+
         </div>
-        <div class="about-content">
-          <div class="text-body">
-            <p>منصة يمامة هي منصة متخصصة في تصميم وتطوير قوالب المواقع والمتاجر الإلكترونية. نساعد أصحاب الأعمال على
-              إطلاق متاجرهم بسرعة واحترافية دون تعقيد.</p>
-            <p>نقدم حلول تصميم عصرية تركز على تجربة المستخدم، سهولة الإدارة، وتحقيق أفضل أداء للمبيعات.</p>
-            <p>في يمامة، نؤمن أن التصميم الجيد ليس مجرد شكل، بل أداة فعالة لتحويل الزوار إلى عملاء وبناء علامة تجارية
-              قوية في السوق الرقمي.</p>
+
+        <!-- Stats Section (Bottom) -->
+        <div class="stats-grid">
+          <div class="stat-item">
+            <span class="stat-number">98%</span>
+            <span class="stat-label">نسبة الرضا</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">+2000</span>
+            <span class="stat-label">عامل مؤهل</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">+500</span>
+            <span class="stat-label">عميل راض</span>
+          </div>
+          <div class="stat-item">
+            <span class="stat-number">+8</span>
+            <span class="stat-label">سنوات خبرة</span>
           </div>
         </div>
-      </section>
 
-      <section class="why-us-section">
-        <div class="why-header">
-          <h2 class="section-title">لماذا يمامة ؟</h2>
-          <p class="tagline">لأننا نهتم بالتفاصيل التي تصنع الفرق</p>
-        </div>
-
-        <div class="features-grid">
-          <div class="feature-card">
-            <div class="icon-wrapper">
-              <img src="../../assets/desktop.svg" alt="أيقونة تصميم واجهات عصرية" />
-            </div>
-            <p>تصاميم عصرية تركز على تجربة المستخدم (UX/UI)</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="icon-wrapper">
-              <img src="../../assets/rocket.svg" alt="أيقونة سرعة الأداء" />
-            </div>
-            <p>سرعة تحميل وأداء عالي</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="icon-wrapper">
-              <img src="../../assets/responsive.svg" alt="أيقونة تصميم متجاوب مع الجوال" />
-            </div>
-            <p>متوافق مع جميع الأجهزة (جوال – تابلت – كمبيوتر)</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="icon-wrapper">
-              <img src="../../assets/layout.svg" alt="أيقونة سهولة التعديل" />
-            </div>
-            <p>سهولة التعديل دون خبرة تقنية</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="icon-wrapper">
-              <img src="../../assets/technical-support1.svg" alt="أيقونة الدعم الفني" />
-            </div>
-            <p>دعم فني يساعدك في كل خطوة</p>
-          </div>
-
-          <div class="feature-card">
-            <div class="icon-wrapper">
-              <img src="../../assets/idea.svg" alt="أيقونة أفكار وحلول لإطلاق متجرك" />
-            </div>
-            <p>حلول تساعدك على إطلاق متجرك بسرعة وبثقة</p>
-          </div>
-        </div>
-      </section>
-
-    </div>
+      </div>
+    </section>
   </main>
 
   <y-footer></y-footer>

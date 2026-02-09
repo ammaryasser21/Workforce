@@ -3,7 +3,8 @@ header {
   padding: 0px 20px;
   background-color: var(--y-color-header-footer);
   z-index: 100;
-  border-bottom: 2px solid var(--y-color-primary);
+  box-shadow: 0px 0px 5px 0px #00000040;
+
 }
 
 header .container {
@@ -15,7 +16,7 @@ header .logo {
 }
 
 header .logo img {
-  width: 120px;
+  width: 90px;
   cursor: pointer;
   object-fit: contain;
 }
@@ -43,13 +44,12 @@ header .logo ul li a {
 }
 
 header .logo ul li a.active {
-  background-color: var(--y-color-primary);
-  color: #fff !important;
-  border-radius: var(--y-radius-xs);
+  background-color: transparent;
+  color: var(--y-color-secondary) !important;
 }
 
 header .logo ul li a:hover:not(.active) {
-  color: var(--y-color-primary);
+  color: var(--y-color-secondary);
 }
 
 header .user-nav {
@@ -58,16 +58,17 @@ header .user-nav {
 
 header .user-nav a {
   text-decoration: none;
-
-  color: var(--y-color-txt);
+  color: var(--y-color-txt-white);
   font-size: 20px;
   line-height: var(--y-space-24);
-  padding: 16px 8px;
+  padding: var(--y-space-0) var(--y-space-8);
   font-weight: 600;
+  border-radius: var(--y-radius-xs);
   transition: color 0.3s ease;
   display: flex;
   align-items: center;
   gap: var(--y-space-4);
+  background-color: var(--y-color-secondary);
 }
 
 header .user-nav img {

@@ -16,9 +16,12 @@
   <link rel="stylesheet" href="../../base/typography.css" />
   <link rel="stylesheet" href="../../components/header.css" />
   <link rel="stylesheet" href="../../components/footer.css" />
+  <link rel="stylesheet" href="../../components/forms.css" />
 
   <link rel="stylesheet" href="../../components/products.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
+  <link rel="stylesheet" href="../../components/contact-section.css" />
+  <link rel="stylesheet" href="../../components/filters.css">
   <link rel="stylesheet" href="./style.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -32,407 +35,634 @@
   <y-navbar></y-navbar>
 
   <main>
-    <section class="hero-template">
-      <div class="container y-u-max-w-1200">
-        <div class="right y-u-flex y-u-flex-col y-u-gap-12">
+    <section class="hero-section">
+      <div class="container y-u-max-w-1200 y-u-py-32 y-u-flex y-u-flex-col y-u-gap-32">
+        <div class="hero-grid y-u-grid y-u-grid-2 y-u-gap-32 y-u-items-center">
+
+          <!-- Right Column: Content & Form -->
+          <div class="hero-content">
+            <!-- Top Badge -->
+            <div class="y-u-flex y-u-justify-start y-u-m-b-16">
+              <span
+                class="hero-tag y-u-text-xs y-u-font-bold y-u-px-16 y-u-py-8 y-u-rounded-full y-u-flex y-u-items-center y-u-gap-8 y-u-text-secondary">
+                <i class="fa-solid fa-bolt"></i>
+                خدمات سريعة - توصيل خلال ساعات
+              </span>
+            </div>
+
+            <h1 class="y-u-text-xxxl y-u-font-bold y-u-text-primary y-u-m-b-16 line-height-tight">
+              احجز العمالة المنزلية <br> <span class="y-u-text-secondary">بسرعة وسهولة</span>
+            </h1>
+
+            <p class="y-u-text-m y-u-text-muted y-u-m-b-24 line-height-tight">
+              خدمات، سائقين، عمال حدائق، ومقدمي رعاية معتمدين في خدمتك. حجز مرن بالساعة أو شهري مع ضمان الجودة
+            </p>
+
+            <!-- Badges Row -->
+            <div class="y-u-flex y-u-flex-wrap y-u-gap-12 y-u-m-b-32">
+              <div
+                class="badge-item y-u-flex y-u-items-center y-u-gap-8 y-u-bg-white y-u-px-12 y-u-py-8 y-u-rounded-full y-u-border">
+                <i class="fa-solid fa-shield-halved y-u-text-secondary"></i>
+                <span class="y-u-text-xs y-u-font-bold">ملفات معتمدة</span>
+              </div>
+              <div
+                class="badge-item y-u-flex y-u-items-center y-u-gap-8 y-u-bg-white y-u-px-12 y-u-py-8 y-u-rounded-full y-u-border">
+                <i class="fa-solid fa-star y-u-text-secondary"></i>
+                <span class="y-u-text-xs y-u-font-bold">تقييمات حقيقية</span>
+              </div>
+              <div
+                class="badge-item y-u-flex y-u-items-center y-u-gap-8 y-u-bg-white y-u-px-12 y-u-py-8 y-u-rounded-full y-u-border">
+                <i class="fa-solid fa-user-check y-u-text-secondary"></i>
+                <span class="y-u-text-xs y-u-font-bold">فحص خلفية</span>
+              </div>
+              <div
+                class="badge-item y-u-flex y-u-items-center y-u-gap-8 y-u-bg-white y-u-px-12 y-u-py-8 y-u-rounded-full y-u-border">
+                <i class="fa-solid fa-bolt y-u-text-secondary"></i>
+                <span class="y-u-text-xs y-u-font-bold">حجز فوري</span>
+              </div>
+            </div>
+
+            <!-- Search Card -->
+            <div class="search-card y-u-bg-white y-u-p-24 y-u-rounded-l y-u-shadow-lg">
+              <div class="y-u-flex y-u-gap-12 y-u-items-center y-u-m-b-16">
+                <!-- Header Text (Right in RTL) -->
+                <h3 class="y-u-text-l y-u-font-bold y-u-text-primary">
+                  ابحث عن الخدمة المناسبة
+                </h3>
+                <!-- Icon (Left in RTL) -->
+                <i class="fa-solid fa-magnifying-glass y-u-text-secondary y-u-text-l"></i>
+              </div>
+
+              <p class="y-u-text-s y-u-text-muted y-u-m-b-16">اختر الفئة الوظيفية</p>
+
+              <!-- Categories Grid -->
+
+              <form action="">
+                <div class="categories-grid y-u-grid y-u-grid-3 y-u-gap-12 y-u-m-b-24">
+                  <label class="category-item">
+                    <input type="radio" name="category" class="y-u-hidden" value="maids">
+                    <div class="category-card">
+                      <span class="cat-icon text-2xl"><i class="fa-solid fa-house"></i></span>
+                      <span class="cat-name y-u-text-xs y-u-font-bold">خادمات</span>
+                    </div>
+                  </label>
+                  <label class="category-item">
+                    <input type="radio" name="category" class="y-u-hidden" value="drivers">
+                    <div class="category-card">
+                      <i class="fa-solid fa-car cat-icon"></i>
+                      <span class="cat-name y-u-text-xs y-u-font-bold">سائقين</span>
+                    </div>
+                  </label>
+                  <label class="category-item">
+                    <input type="radio" name="category" class="y-u-hidden" value="gardeners" checked>
+                    <div class="category-card">
+                      <i class="fa-solid fa-tree cat-icon"></i>
+                      <span class="cat-name y-u-text-xs y-u-font-bold">عمال حدائق</span>
+                    </div>
+                  </label>
+                  <label class="category-item">
+                    <input type="radio" name="category" class="y-u-hidden" value="babysitter">
+                    <div class="category-card">
+                      <i class="fa-solid fa-baby cat-icon"></i>
+                      <span class="cat-name y-u-text-xs y-u-font-bold">رعاية أطفال</span>
+                    </div>
+                  </label>
+                  <label class="category-item">
+                    <input type="radio" name="category" class="y-u-hidden" value="elderly">
+                    <div class="category-card">
+                      <i class="fa-solid fa-user-nurse cat-icon"></i>
+                      <span class="cat-name y-u-text-xs y-u-font-bold">رعاية كبار السن</span>
+                    </div>
+                  </label>
+                  <label class="category-item">
+                    <input type="radio" name="category" class="y-u-hidden" value="cooks">
+                    <div class="category-card">
+                      <span class="cat-icon text-2xl"><i class="fa-solid fa-utensils"></i></span>
+                      <span class="cat-name y-u-text-xs y-u-font-bold">طباخين</span>
+                    </div>
+                  </label>
+                </div>
+
+                <!-- Quick Service Toggle -->
+                <div
+                  class="quick-service-box y-u-p-16 y-u-rounded-s y-u-flex y-u-items-center y-u-justify-between y-u-m-b-24">
+                  <div class="y-u-flex y-u-flex-col y-u-text-end">
+                    <span
+                      class="y-u-font-bold y-u-text-primary y-u-text-s y-u-flex y-u-items-center y-u-justify-end y-u-gap-4">
+                      خدمة سريعة (نفس اليوم)
+                      <i class="fa-solid fa-bolt y-u-text-secondary"></i>
+                    </span>
+                    <span class="y-u-text-xs y-u-text-muted">حجز بالساعة - توصيل خلال 2-4 ساعات</span>
+                  </div>
+                  <label class="switch">
+                    <input type="checkbox">
+                    <span class="slider round"></span>
+                  </label>
+
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label"><i class="fa-regular fa-calendar y-u-text-secondary"></i> التاريخ</label>
+                    <input type="date" class="form-input" placeholder="mm/dd/yyyy">
+                  </div>
+                  <div class="form-group">
+                    <label class="form-label"><i class="fa-regular fa-clock y-u-text-secondary"></i> الوقت</label>
+                    <input type="time" class="form-input" placeholder="08:00">
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group">
+                    <label class="form-label"><i class="fa-solid fa-globe y-u-text-secondary"></i> الجنسية</label>
+                    <div class="custom-dropdown">
+                      <div class="dropdown-trigger btn-white">
+                        <span class="dropdown-current"> الجنسية</span>
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                      </div>
+                      <ul class="dropdown-options">
+                        <li> السعودية</li>
+                        <li> المغرب</li>
+                        <li> المصرية</li>
+                      </ul>
+                    </div>
+                  </div>
+
+                  <div class="form-group">
+                    <label class="form-label"><i class="fa-solid fa-language y-u-text-secondary"></i> اللغة</label>
+                    <div class="custom-dropdown">
+                      <div class="dropdown-trigger  btn-white">
+                        <span class="dropdown-current"> اللغة</span>
+                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                      </div>
+                      <ul class="dropdown-options">
+                        <li> العربية</li>
+                        <li> الانجليزية</li>
+                    </div>
+                  </div>
+                </div>
+
+                <button class="btn main-button fw y-u-justify-center y-u-text-m y-u-py-12 y-u-rounded-s">
+                  ابحث الآن
+                  <i class="fa-solid fa-magnifying-glass y-u-m-r-8"></i>
+                </button>
+              </form>
+
+
+            </div>
+
+
+            <!-- Stats Row -->
+            <div class="stats-row y-u-flex y-u-justify-between y-u-w-full y-u-items-center y-u-gap-48 y-u-m-t-24">
+              <div class="stat-item">
+                <div class="stats-text">+5000</div>
+                <div class="stats-label">عامل معتمد</div>
+              </div>
+
+              <div class="stat-item">
+                <div class="stats-text">+15000</div>
+                <div class="stats-label">حجز ناجح</div>
+              </div>
+              <div class="stat-item">
+                <div class="stats-text y-u-flex y-u-items-center y-u-justify-center y-u-gap-4">
+                  4.8 <i class="fa-solid fa-star y-u-color-star"></i>
+                </div>
+                <div class="stats-label">تقييم العملاء</div>
+              </div>
+            </div>
+          </div>
+
+
+          <!-- Left Column: Image -->
+          <div class="hero-image-column y-u-relative">
+            <img src="../../assets/hero-section.png" alt="عاملة منزلية" class="hero-img">
+            <!-- Floating Badge -->
+            <div class="floating-badge">
+              <div
+                class="check-icon y-u-bg-secondary-subtle y-u-rounded-full y-u-p-8 y-u-text-secondary y-u-flex y-u-items-center y-u-justify-center"
+                style="width: 32px; height: 32px;">
+                <i class="fa-solid fa-check"></i>
+              </div>
+              <div>
+                <div class="y-u-text-s y-u-font-bold">موثوق ومعتمد</div>
+                <div class="y-u-text-xs y-u-text-muted">فحص خلفية كامل</div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+
+
+      </div>
+    </section>
+
+    <section class="why-us-section y-u-py-56">
+      <div class="container y-u-max-w-1200 y-u-mx-auto">
+        
+        <!-- Top Part -->
+        <div class="y-u-flex y-u-flex-col y-u-items-center y-u-text-center y-u-m-b-56">
+          <div class="y-u-inline-flex y-u-items-center y-u-gap-8 bg-secondary-subtle y-u-text-secondary y-u-px-16 y-u-py-8 y-u-rounded-full y-u-font-bold y-u-text-xs y-u-m-b-16">
+            <i class="fa-solid fa-star"></i> مميزاتنا
+          </div>
+          <h2 class="y-u-text-xxl y-u-font-bold y-u-text-primary y-u-m-b-8">لماذا تختارنا؟</h2>
+          <p class="y-u-text-muted y-u-text-m">نقدم خدمات عمالة منزلية احترافية بأعلى معايير الجودة والموثوقية</p>
+        </div>
+
+        <!-- Cards Grid -->
+        <div class="why-us-grid y-u-grid y-u-grid-4 y-u-gap-24 y-u-m-b-56">
+          <div class="why-us-card y-u-p-24 y-u-rounded-l y-u-border y-u-flex y-u-flex-col y-u-items-center y-u-text-center">
+             <div class="icon-wrapper y-u-bg-white y-u-shadow-sm y-u-rounded-l y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+               <i class="fa-solid fa-headset y-u-text-secondary y-u-text-l"></i>
+             </div>
+             <h3 class="y-u-text-m y-u-font-bold y-u-text-primary y-u-m-b-8">دعم فني 24/7</h3>
+             <p class="y-u-text-s y-u-text-muted">فريق الدعم متاح على مدار الساعة لمساعدتك وحل أي مشكلة قد تواجهك</p>
+          </div>
+          
+          <div class="why-us-card y-u-p-24 y-u-rounded-l y-u-border y-u-flex y-u-flex-col y-u-items-center y-u-text-center">
+             <div class="icon-wrapper y-u-bg-white y-u-shadow-sm y-u-rounded-l y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+               <i class="fa-solid fa-bolt y-u-text-secondary y-u-text-l"></i>
+             </div>
+             <h3 class="y-u-text-m y-u-font-bold y-u-text-primary y-u-m-b-8">حجز سريع خلال دقائق</h3>
+             <p class="y-u-text-s y-u-text-muted">نظام حجز إلكتروني سهل وسريع يوفر لك الوقت والجهد في الحصول على الخدمة</p>
+          </div>
+          
+          <div class="why-us-card y-u-p-24 y-u-rounded-l y-u-border y-u-flex y-u-flex-col y-u-items-center y-u-text-center">
+             <div class="icon-wrapper y-u-bg-white y-u-shadow-sm y-u-rounded-l y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+               <i class="fa-solid fa-dollar-sign y-u-text-secondary y-u-text-l"></i>
+             </div>
+             <h3 class="y-u-text-m y-u-font-bold y-u-text-primary y-u-m-b-8">أسعار واضحة بدون مفاجآت</h3>
+             <p class="y-u-text-s y-u-text-muted">تسعير شفاف ومحدد مسبقاً بدون رسوم خفية أو تكاليف إضافية غير متوقعة</p>
+          </div>
+          
+          <div class="why-us-card y-u-p-24 y-u-rounded-l y-u-border y-u-flex y-u-flex-col y-u-items-center y-u-text-center">
+             <div class="icon-wrapper y-u-bg-white y-u-shadow-sm y-u-rounded-l y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+               <i class="fa-solid fa-ribbon y-u-text-secondary y-u-text-l"></i>
+             </div>
+             <h3 class="y-u-text-m y-u-font-bold y-u-text-primary y-u-m-b-8">عمالة مدربة ومعتمدة</h3>
+             <p class="y-u-text-s y-u-text-muted">جميع العمال معتمدون ومدربون على أعلى المستويات مع شهادات خبرة موثقة</p>
+          </div>
+        </div>
+
+        <!-- Bottom Section: Additional Features -->
+        <div class="additional-features y-u-bg-primary y-u-rounded-l y-u-p-56 y-u-text-center">
+           <h2 class="y-u-text-xl y-u-font-bold y-u-text-white y-u-m-b-48">مميزات إضافية تجعلنا الأفضل</h2>
+           
+           <div class="features-grid y-u-grid y-u-grid-4 y-u-gap-32">
+             <div class="feature-item y-u-flex y-u-flex-col y-u-items-center">
+               <div class="feature-icon y-u-bg-secondary y-u-rounded-m y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+                 <i class="fa-solid fa-check y-u-text-white"></i>
+               </div>
+               <h3 class="y-u-font-bold y-u-text-m y-u-text-white y-u-m-b-8">ضمان الجودة</h3>
+               <p class="y-u-text-s y-u-text-white opacity-80">استبدال مجاني في حالة عدم الرضا</p>
+             </div>
+             
+             <div class="feature-item y-u-flex y-u-flex-col y-u-items-center">
+               <div class="feature-icon y-u-bg-secondary y-u-rounded-m y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+                 <i class="fa-regular fa-clock y-u-text-white"></i>
+               </div>
+               <h3 class="y-u-font-bold y-u-text-m y-u-text-white y-u-m-b-8">مرونة في المواعيد</h3>
+               <p class="y-u-text-s y-u-text-white opacity-80">اختر الوقت المناسب لك</p>
+             </div>
+             
+             <div class="feature-item y-u-flex y-u-flex-col y-u-items-center">
+               <div class="feature-icon y-u-bg-secondary y-u-rounded-m y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+                 <i class="fa-regular fa-star y-u-text-white"></i>
+               </div>
+               <h3 class="y-u-font-bold y-u-text-m y-u-text-white y-u-m-b-8">تقييمات موثوقة</h3>
+               <p class="y-u-text-s y-u-text-white opacity-80">آراء حقيقية من عملاء سابقين</p>
+             </div>
+             
+             <div class="feature-item y-u-flex y-u-flex-col y-u-items-center">
+               <div class="feature-icon y-u-bg-secondary y-u-rounded-m y-u-flex y-u-items-center y-u-justify-center y-u-m-b-16">
+                 <i class="fa-solid fa-shield-halved y-u-text-white"></i>
+               </div>
+               <h3 class="y-u-font-bold y-u-text-m y-u-text-white y-u-m-b-8">فحص خلفية شامل</h3>
+               <p class="y-u-text-s y-u-text-white opacity-80">نتحقق من سلامة سجل كل عامل</p>
+             </div>
+           </div>
+        </div>
+
+      </div>
+    </section>
+
+    <section class="steps-section">
+      <div class="container y-u-max-w-1200 y-u-mx-auto">
+        <!-- Header -->
+        <div class="y-u-flex y-u-flex-col y-u-items-center y-u-text-center y-u-m-b-56">
           <div
-            class="stat y-u-p-12 y-u-py-4 light-primary-bg y-u-rounded-m y-u-w-fit y-u-flex y-u-items-center y-u-gap-8">
-            <i class="fa-regular fa-circle-check primary-color"></i>
-            <p class="y-u-text-s y-u-font-medium primary-color">أكثر من 500 قالب احترافي</p>
+            class="y-u-inline-flex y-u-items-center y-u-gap-8 y-u-bg-white y-u-text-secondary y-u-px-16 y-u-py-8 y-u-rounded-full y-u-font-bold y-u-text-xs y-u-m-b-16 y-u-shadow-lg">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> كيف يعمل الموقع
           </div>
-          <h1 class="y-u-text-xxxl y-u-font-bold">
-            أطلق متجرك
-            <br>
-            الإلكتروني
-            <br>
-            <span class="primary-color">بهوية احترافية</span>
-          </h1>
-          <div class="y-u-flex y-u-gap-12 y-u-items-center">
-            <a href="../store/index.html" class="btn main-button">
-              تصفح متاجرنا الآن
-              <i class="fa-solid fa-arrow-left"></i>
-            </a>
-          </div>
-        </div>
-        <div class="left">
-          <div class="white-card y-u-flex y-u-gap-12 y-u-items-center y-u-w-fit">
-            <div
-              class="icon light-primary-bg y-u-rounded-s y-u-p-8 y-u-w-fit y-u-flex y-u-items-center y-u-justify-center">
-              <i class="fa-solid fa-chart-line primary-color y-u-text-m"></i>
-            </div>
-            <div class="content y-u-flex y-u-flex-col  y-u-items-center y-u-justify-center">
-              <p class="y-u-text-s y-u-font-normal">معدل التحويل</p>
-              <p class="y-u-text-s y-u-font-bold">+%45زيادة</p>
-            </div>
-          </div>
-          <div class="infinite-vertical-slider y-u-flex y-u-gap-16">
-            <div class="slider-column up">
-              <div class="slider-track">
-                <img src="../../assets/inifnite-scroll-img-1.png" alt="صورة من معرض تصاميم المتاجر الإلكترونية" />
-                <img src="../../assets/inifnite-scroll-img-1.png" alt="صورة من معرض تصاميم المتاجر الإلكترونية" />
-              </div>
-            </div>
-            <div class="slider-column down">
-              <div class="slider-track">
-                <img src="../../assets/inifnite-scroll-img-2.png" alt="واجهة متجر إلكتروني ضمن معرض التصاميم" />
-                <img src="../../assets/inifnite-scroll-img-2.png" alt="واجهة متجر إلكتروني ضمن معرض التصاميم" />
-              </div>
-            </div>
-            <div class="slider-column up">
-              <div class="slider-track">
-                <img src="../../assets/inifnite-scroll-img-3.png" alt="نموذج تصميم متجر من قوالب يمامة" />
-                <img src="../../assets/inifnite-scroll-img-3.png" alt="نموذج تصميم متجر من قوالب يمامة" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section class="special-bg">
-      <section class="container y-u-max-w-1200 why-us-section">
-        <div class="why-header">
-          <h2 class="center-title">لماذا يمامة ؟</h2>
-          <p class="tagline">لأننا نهتم بالتفاصيل التي تصنع الفرق</p>
+          <h2 class="y-u-text-xxl y-u-font-bold y-u-text-primary y-u-m-b-8">احجز خدمتك في <span class="y-u-text-secondary">3 خطوات بسيطة </span> </h2>
+          <p class="y-u-text-muted y-u-text-m">نظام سهل وسريع يوفر عليك الوقت والجهد</p>
         </div>
 
-        <div class="features-grid">
-
-          <div class="feature-col col-right">
-
-            <div class="feature-card design-card fade-item delay-1">
-              <div class="feature-content">
-                <div class="accent-line"></div>
-                <h3 class="feature-title">اتقان في التصميم</h3>
-                <p class="feature-desc">
-                  واجهات مستخدم تدمج بين الجمال والوظيفة لضمان رحلة تسويق لا تنسي
-                </p>
-              </div>
+        <!-- Steps Grid -->
+        <div class="steps-grid y-u-m-b-56">
+          
+          <!-- Step 1 -->
+          <div class="step-card step-1">
+            <div class="step-number y-u-shadow-lg">1</div>
+            <div class="step-icon">
+              <i class="fa-solid fa-magnifying-glass y-u-text-secondary"></i>
             </div>
-
-            <div class="feature-card split-card fade-item delay-2">
-              <div class="feature-content-split">
-                <div class="split-text">
-                  <div class="accent-line"></div>
-                  <h3 class="feature-title">دعم نخبة الخبراء</h3>
-                  <p class="feature-desc">
-                    فريق متفاني من المستشارين التقنيين متاح لضمان نجاح ونمو تجارتك
-                  </p>
-                </div>
-                <div class="split-image">
-                  <img src="../../assets/experience1.png" alt="Experts">
-                </div>
-              </div>
-            </div>
-
-            <div class="feature-card launch-card fade-item delay-3">
-            </div>
-
-            <div class="feature-card responsiveness-text-card fade-item delay-4">
-              <div class="feature-content-split">
-                <h3 class="feature-title">تجاوب فائق</h3>
-                <p class="feature-desc">
-                  تجربة تسوق مثالية تتبع عملائك أينما كانوا ،عبر جميع الأجهزة بذكاء
-                </p>
-              </div>
-            </div>
-
+            <h3 class="y-u-text-m">اختر الوظيفة والتاريخ</h3>
+            <p>حدد نوع الخدمة التي تحتاجها (خادمة، سائق، عامل حديقة، إلخ) واختر التاريخ والوقت المناسب لك</p>
           </div>
 
-          <div class="feature-col col-left">
-
-            <div class="feature-card speed-card fade-item delay-1">
-              <div class="feature-content">
-                <div class="accent-line"></div>
-                <h3 class="feature-title">بسرعة استثنائية</h3>
-                <p class="feature-desc">
-                  بنية تحتية تضمن تحميل متجرك في أجزاء من الثانية حول العالم
-                </p>
-              </div>
+          <!-- Step 2 -->
+          <div class="step-card step-2">
+            <div class="step-number y-u-shadow-lg">2</div>
+            <div class="step-icon">
+              <i class="fa-regular fa-calendar y-u-text-secondary"></i>
             </div>
+            <h3 class="y-u-text-m">حدّد مدة التأجير</h3>
+            <p>اختر المدة المناسبة - بالساعة، يومي، أسبوعي، أو شهري حسب احتياجاتك وميزانيتك</p>
+          </div>
 
-            <div class="feature-card split-card fade-item delay-2">
-              <div class="feature-content-split reverse-layout">
-                <div class="split-image">
-                  <img src="../../assets/experience2.png" alt="Control">
-                </div>
-                <div class="split-text">
-                  <div class="accent-line"></div>
-                  <h3 class="feature-title">تحكم بلا حدود</h3>
-                  <p class="feature-desc">
-                    أدوات تخصيص متطورة تمنحك الحرية الكاملة في رسم هوية متجرك بكل يسر
-                  </p>
-                </div>
-              </div>
+          <!-- Step 3 -->
+          <div class="step-card step-3">
+            <div class="step-number y-u-shadow-lg">3</div>
+            <div class="step-icon">
+              <i class="fa-regular fa-circle-check y-u-text-secondary"></i>
             </div>
-
-            <div class="feature-card response-card fade-item delay-3">
-              <div class="feature-content">
-                <div class="accent-line"></div>
-                <h3 class="feature-title">انطلاق نحو القمة</h3>
-                <p class="feature-desc">
-                  حول رؤيتك إلى واقع في غضون لحظات مع أنظمة الإطلاق الذكية والمتكاملة
-                </p>
-              </div>
-            </div>
-
-            <div class="feature-card responsiveness-card fade-item delay-4">
-              <div class="split-image">
-                <img src="../../assets/feature-layouts.png" alt="Responsive Design">
-              </div>
-            </div>
-
+            <h3 class="y-u-text-m">استلم العمالة في الموعد</h3>
+            <p>سيصل العامل المؤهل في الموعد المحدد جاهزاً لتقديم الخدمة بأعلى جودة واحترافية</p>
           </div>
         </div>
 
-      </section>
-    </section>
-
-    <div class="how-to-header">
-      <h2 class="center-title y-u-m-b-56">
-        كيف تبدأ خلال لحظات وتستمتع بكل هذه المميزات وأكثر
-      </h2>
-    </div>
-
-    <section class="special-bg how-start-section">
-      <div class="container y-u-max-w-1200">
-        <div class="steps-wrapper">
-
-          <div class="step-item reverse">
-            <div class="step-img">
-              <img src="../../assets/how-to-start.png" alt="اختر المجال">
-            </div>
-            <div class="step-info">
-              <span class="step-num">1</span>
-              <h3 class="y-u-text-xl y-u-font-bold y-u-mb-16">اختر المجال</h3>
-              <p class="y-u-text-l">
-                حدد نوع نشاطك، سواء متجر ملابس، هدايا، إلكترونيات أو غيره.
-              </p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <div class="step-img">
-              <img src="../../assets/how-to-start.png" alt="اختر قالبك المفضل">
-            </div>
-            <div class="step-info">
-              <span class="step-num">2</span>
-              <h3 class="y-u-text-xl y-u-font-bold y-u-mb-16">اختر قالبك المفضل</h3>
-              <p class="y-u-text-l">
-                تصفح قوالب احترافية مصممة خصيصاً لتناسب نشاطك.
-              </p>
-            </div>
-          </div>
-
-          <div class="step-item reverse">
-            <div class="step-img">
-              <img src="../../assets/how-to-start.png" alt="خصص بسهولة">
-            </div>
-            <div class="step-info">
-              <span class="step-num">3</span>
-              <h3 class="y-u-text-xl y-u-font-bold y-u-mb-16">خصص بسهولة</h3>
-              <p class="y-u-text-l">
-                عدّل القالب بطريقتك غيّر الألوان، الصور، النصوص، وأضف منتجاتك بكل سهولة.
-              </p>
-            </div>
-          </div>
-
-          <div class="step-item">
-            <div class="step-img">
-              <img src="../../assets/how-to-start.png" alt="انطلق وابدأ البيع">
-            </div>
-            <div class="step-info">
-              <span class="step-num">4</span>
-              <h3 class="y-u-text-xl y-u-font-bold y-u-mb-16">انطلق وابدأ البيع</h3>
-              <p class="y-u-text-l">
-                انشر متجرك خلال دقائق اربط متجرك وابدأ في استقبال الطلبات فوراً.
-              </p>
-            </div>
-          </div>
-
-        </div>
-      </div>
-    </section>
-
-
-    <section class="container">
-      <div class="section-header y-u-text-center y-u-m-b-56">
-        <h2 class="center-title">اختر المجال المناسب لمشروعك</h2>
-        <p class="section-subtitle">قوالب مصممة خصيصًا لتناسب كل نشاط وتساعدك تطلق موقعك بسرعة</p>
-
-      </div>
-
-      <div class="categories-grid">
-
-        <div class="category-card">
-          <div class="card-image">
-            <img src="../../assets/category-ecommerce.png" alt="تجارة إلكترونية">
-          </div>
-          <div class="card-content">
-            <span class="category-label">تجارة إلكترونية</span>
-            <p class="category-desc">متاجر جاهزة ومصممة خصيصا للتسويق الرقمي.</p>
-          </div>
-        </div>
-
-        <div class="category-card">
-          <div class="card-image">
-            <img src="../../assets/category-health.png" alt="صحة">
-          </div>
-          <div class="card-content">
-            <span class="category-label">صحة</span>
-            <p class="category-desc">منصات حديثة تساعدك على تقديم خدمات صحية موثوقة وسلسة.</p>
-          </div>
-        </div>
-
-        <div class="category-card">
-          <div class="card-image">
-            <img src="../../assets/category-travel.png" alt="سياحة وسفر">
-          </div>
-          <div class="card-content">
-            <span class="category-label">سياحة وسفر</span>
-            <p class="category-desc">حلول ذكية لإدارة وبيع خدمات السياحة والسفر أونلاين.</p>
-          </div>
-        </div>
-
-        <div class="category-card">
-          <div class="card-image">
-            <img src="../../assets/category-food.png" alt="مطاعم">
-          </div>
-          <div class="card-content">
-            <span class="category-label">مطاعم</span>
-            <p class="category-desc">حل متكامل لعرض منتجات المطاعم وإدارة الطلبات باحترافية.</p>
-          </div>
-        </div>
-
-        <div class="category-card">
-          <div class="card-image">
-            <img src="../../assets/category-education.png" alt="تعليم">
-          </div>
-          <div class="card-content">
-            <span class="category-label">تعليم</span>
-            <p class="category-desc">متاجر تقدّم محتوى وخدمات تعليمية لدعم التعلّم بشكل سهل وفعّال.</p>
-          </div>
+        <!-- Button -->
+        <div class="y-u-text-center">
+          <button class="btn main-button center">
+            ابدأ الحجز الآن 
+            <i class="fa-solid fa-wand-magic-sparkles"></i>
+          </button>
         </div>
 
       </div>
     </section>
 
-    <section class="categories-section y-u-py-80">
-      <div class="container y-u-max-w-1200">
-        <div class="categories-header y-u-flex y-u-flex-col y-u-items-center y-u-justify-center y-u-p-40 y-u-rounded-m">
-          <h2 class="y-u-text-l y-u-font-bold y-u-text-center y-u-m-b-32">
-            اختر تصميم متجرك الأنيق من بين أكثر من 50 قالب احترافي
-          </h2>
-          <div class="tabs">
-            <button class="tab-btn active">الكل</button>
-            <button class="tab-btn">الملابس</button>
-            <button class="tab-btn">مجوهرات</button>
-            <button class="tab-btn">أثاث</button>
-            <button class="tab-btn">كتب</button>
-            <button class="tab-btn">مطاعم</button>
+    <section class="packages-section">
+      <div class="container y-u-max-w-1200 y-u-mx-auto">
+        <!-- Section Header -->
+        <div class="y-u-flex y-u-flex-col y-u-items-center y-u-text-center y-u-m-b-40">
+          <div class="ramadan-badge y-u-flex y-u-items-center y-u-gap-8 y-u-px-16 y-u-py-8 y-u-rounded-full y-u-m-b-16">
+            <i class="fa-solid fa-moon"></i>
+            <span class="y-u-text-xs y-u-font-bold y-u-text-primary">عروض خاصة</span>
+          </div>
+          <h2 class="y-u-text-xxl y-u-font-bold y-u-text-primary y-u-m-b-8">باقات رمضان المميزة</h2>
+          <p class="y-u-text-s y-u-text-muted">خدمات خاصة بشهر رمضان المبارك لراحتك ولتوفير وقتك</p>
+        </div>
+
+        <!-- Packages Grid -->
+        <div class="packages-grid y-u-grid y-u-grid-3 y-u-gap-32 y-u-m-b-56">
+          <!-- Package Card 1 -->
+          <div class="package-card package-card-peach package-card-1 y-u-relative y-u-p-32 y-u-rounded-l">
+            <span class="package-badge y-u-absolute y-u-text-xs y-u-font-bold">VIP</span>
+            <div class="package-icon-box y-u-m-b-24">
+              <span>👨‍🍳</span>
+            </div>
+            <h3 class="y-u-text-l y-u-font-bold y-u-text-primary y-u-m-b-16 y-u-text-center">باقة الطباخ المؤقت</h3>
+            <p class="y-u-text-s y-u-text-muted y-u-m-b-24 y-u-text-center">طباخ محترف لإعداد وجبات الإفطار والسحور</p>
+            
+            <ul class="package-features y-u-flex y-u-flex-col y-u-gap-12 y-u-m-b-32">
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>إعداد وجبات متنوعة</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>طبخ وفق التفضيلات</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>تنظيف المطبخ بعد الطبخ</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>توفير قائمة طعام مقترحة</span>
+              </li>
+            </ul>
+
+            <div class="package-footer y-u-flex y-u-flex-col y-u-items-center y-u-gap-16">
+              <div class="package-price-box y-u-text-center">
+                <div class="y-u-text-xl y-u-font-bold y-u-text-secondary">2,500 ريال/شهر</div>
+                <div class="y-u-text-xs y-u-text-muted y-u-font-medium">شامل التأمين والإشراف</div>
+              </div>
+              <a href="#" class="package-btn y-u-flex y-u-items-center y-u-justify-center y-u-gap-8 y-u-w-full y-u-py-12 y-u-rounded-s y-u-font-bold">
+                <span>احجز الباقة</span>
+                <i class="fa-solid fa-arrow-left"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Package Card 2 -->
+          <div class="package-card package-card-teal package-card-2 y-u-relative y-u-p-32 y-u-rounded-l">
+            <span class="package-badge y-u-absolute y-u-text-xs y-u-font-bold">مميز</span>
+            <div class="package-icon-box y-u-m-b-24">
+              <span>☕</span>
+            </div>
+            <h3 class="y-u-text-l y-u-font-bold y-u-text-primary y-u-m-b-16 y-u-text-center">باقة دعم الضيافة</h3>
+            <p class="y-u-text-s y-u-text-muted y-u-m-b-24 y-u-text-center">مساعدة في تقديم القهوة والضيافة للزوار خلال شهر رمضان</p>
+            
+            <ul class="package-features y-u-flex y-u-flex-col y-u-gap-12 y-u-m-b-32">
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>تحضير القهوة والمشروبات</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>تقديم الحلويات والتمور</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>ترتيب طاولة الضيافة</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>خدمة مسائية مرنة</span>
+              </li>
+            </ul>
+
+            <div class="package-footer y-u-flex y-u-flex-col y-u-items-center y-u-gap-16">
+              <div class="package-price-box y-u-text-center">
+                <div class="y-u-text-xl y-u-font-bold y-u-text-secondary">1,500 ريال/شهر</div>
+                <div class="y-u-text-xs y-u-text-muted y-u-font-medium">شامل التأمين والإشراف</div>
+              </div>
+              <a href="#" class="package-btn y-u-flex y-u-items-center y-u-justify-center y-u-gap-8 y-u-w-full y-u-py-12 y-u-rounded-s y-u-font-bold">
+                <span>احجز الباقة</span>
+                <i class="fa-solid fa-arrow-left"></i>
+              </a>
+            </div>
+          </div>
+
+          <!-- Package Card 3 -->
+          <div class="package-card package-card-peach package-card-3 y-u-relative y-u-p-32 y-u-rounded-l">
+            <span class="package-badge y-u-absolute y-u-text-xs y-u-font-bold">الأكثر مبيعاً</span>
+            <div class="package-icon-box y-u-m-b-24">
+              <span>🌙</span>
+            </div>
+            <h3 class="y-u-text-l y-u-font-bold y-u-text-primary y-u-m-b-16 y-u-text-center">باقة التنظيف قبل الإفطار</h3>
+            <p class="y-u-text-s y-u-text-muted y-u-m-b-24 y-u-text-center">خدمة تنظيف شاملة قبل وقت الإفطار لاستقبال ضيوفك</p>
+            
+            <ul class="package-features y-u-flex y-u-flex-col y-u-gap-12 y-u-m-b-32">
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>تنظيف شامل للمنزل</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>ترتيب غرفة الطعام</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>تنظيف المطبخ</span>
+              </li>
+              <li class="y-u-flex y-u-items-center y-u-gap-12 y-u-text-s y-u-text-primary">
+                <i class="fa-solid fa-circle-check"></i>
+                <span>خدمة يومية طوال رمضان</span>
+              </li>
+            </ul>
+
+            <div class="package-footer y-u-flex y-u-flex-col y-u-items-center y-u-gap-16">
+              <div class="package-price-box y-u-text-center">
+                <div class="y-u-text-xl y-u-font-bold y-u-text-secondary">1,200 ريال/شهر</div>
+                <div class="y-u-text-xs y-u-text-muted y-u-font-medium">شامل التأمين والإشراف</div>
+              </div>
+              <a href="#" class="package-btn y-u-flex y-u-items-center y-u-justify-center y-u-gap-8 y-u-w-full y-u-py-12 y-u-rounded-s y-u-font-bold">
+                <span>احجز الباقة</span>
+                <i class="fa-solid fa-arrow-left"></i>
+              </a>
+            </div>
           </div>
         </div>
 
-        <div class="templates-preview y-u-grid y-u-grid-4 y-u-gap-24">
-          <div class="temp-item">
-            <img src="../../assets/temp1.png" alt="معاينة قالب متجر إلكتروني 1" />
-          </div>
-          <div class="temp-item">
-            <img src="../../assets/temp2.png" alt="معاينة قالب متجر إلكتروني 2" />
-          </div>
-          <div class="temp-item">
-            <img src="../../assets/temp3.png" alt="معاينة قالب متجر إلكتروني 3" />
-          </div>
-          <div class="temp-item">
-            <img src="../../assets/temp4.png" alt="معاينة قالب متجر إلكتروني 4" />
-          </div>
+        <!-- Bottom Banner -->
+        <div class="packages-banner y-u-flex y-u-items-center y-u-justify-center y-u-gap-12 y-u-p-16 y-u-m-t-40 y-u-rounded-m y-u-shadow-lg">
+          <p class="y-u-text-s y-u-text-primary y-u-font-bold">جميع الباقات تشمل إمكانية الإلغاء أو التعديل قبل بداية رمضان بدون رسوم</p>
+          <i class="fa-solid fa-sparkles"></i>
         </div>
       </div>
     </section>
-
-
-
-
-
-    <section class="trust-reviews-section y-u-py-80">
+    <section class="reviews-section">
       <div class="container y-u-max-w-1200">
 
-        <div class="trust-wrapper y-u-mb-96">
-          <h2 class="center-title y-u-mb-48">لماذا يثق بنا عملاؤنا ؟</h2>
-          <div class="trust-grid">
-
-            <div class="trust-card">
-              <div class="icon-box">
-                <img src="../../assets/guarantee.svg" alt="أيقونة ضمان وسائل الدفع" />
-              </div>
-              <h3>وسائل دفع موثوقة وآمنة</h3>
-              <p>نستخدم أحدث تقنيات الحماية لضمان أمان بياناتك وعمليات الدفع بالكامل.</p>
-            </div>
-
-            <div class="trust-card">
-              <div class="icon-box">
-                <img src="../../assets/technical-support.svg" alt="أيقونة الدعم الفني في يمامة" />
-              </div>
-              <h3>دعم مستمر بعد إطلاق متجرك</h3>
-              <p>فريق دعم جاهز يساعدك في أي وقت، حتى بعد نشر متجرك وتشغيله.</p>
-            </div>
-
-            <div class="trust-card">
-              <div class="icon-box">
-                <img src="../../assets/press.svg" alt="أيقونة سرعة وسهولة استخدام المنصة" />
-              </div>
-              <h3>سرعة وسهولة</h3>
-              <p>بدون تعقيد أو خبرة تقنية — كل شيء مصمم ليكون بسيط وسلس.</p>
-            </div>
-
-          </div>
-        </div>
-
-        <div class="reviews-wrapper">
-          <h2 class="center-title y-u-mb-48">آراء العملاء</h2>
-          <div class="reviews-grid">
-
-            <div class="review-card">
-              <p class="review-text">المنصة وفرت عليّ وقتًا ومجهودًا كبيرًا، ومتجري اشتغل في نفس اليوم</p>
-              <h4 class="review-author">أحمد حسنين</h4>
-              <div class="review-stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-            </div>
-
-            <div class="review-card">
-              <p class="review-text">المنصة وفرت عليّ وقتًا ومجهودًا كبيرًا، ومتجري اشتغل في نفس اليوم</p>
-              <h4 class="review-author">أحمد حسنين</h4>
-              <div class="review-stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-            </div>
-
-            <div class="review-card">
-              <p class="review-text">المنصة وفرت عليّ وقتًا ومجهودًا كبيرًا، ومتجري اشتغل في نفس اليوم</p>
-              <h4 class="review-author">أحمد حسنين</h4>
-              <div class="review-stars">
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-                <i class="fa-solid fa-star"></i>
-              </div>
-            </div>
-
-          </div>
-        </div>
 
       </div>
     </section>
+
+    <section class="faqs-section">
+      <div class="container y-u-max-w-1200">
+
+
+      </div>
+    </section>
+
+    <section class="container y-u-max-w-1200 contact-section y-u-py-40">
+      <h1 class="u-font-bold  y-u-text-center y-u-max-w-600 y-u-mx-auto">تواصل معنا</h1>
+      <p class="y-t-muted y-u-text-center y-u-m-b-24 y-u-text-m y-u-max-w-600 y-u-mx-auto">نحن هنا لمساعدتك في الحصول
+        على أفضل تجربة رقمية .هل لديك استفسار أو ترغب فى التعاون ؟ لا تتردد فى مراسلتنا </p>
+      <div class="contact-grid y-u-grid y-u-grid-2 y-u-gap-32">
+
+        <!-- Form Panel (Left in RTL) -->
+        <div class="contact-form-panel">
+          <div class="contact-form-card y-u-bg-white y-u-rounded-l y-u-p-32 y-u-m-b-24 white-card">
+            <form id="contact-form" class="contact-form y-u-flex y-u-flex-col y-u-gap-24" novalidate>
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="name">الاسم الكامل</label>
+                <input type="text" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" placeholder="أدخل اسمك الكامل"
+                  id="name" name="name">
+              </div>
+
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="email">البريد الإلكتروني</label>
+                <input type="email" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input"
+                  placeholder="your.email@example.com" id="email" name="email">
+              </div>
+
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="phone">رقم الهاتف</label>
+                <input type="tel" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" placeholder="+966 5X XXX XXXX"
+                  id="phone" name="phone">
+              </div>
+
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="message">الرسالة</label>
+                <textarea class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" rows="5" placeholder="اكتب رسالتك هنا..."
+                  id="message" name="message"></textarea>
+              </div>
+
+              <div class="y-u-mt-16">
+                <button type="submit" id="contact-btn" class="btn main-button y-u-w-full fw y-u-justify-center">
+                  إرسال الرسالة
+                  <i class="fa-regular fa-paper-plane"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+        <!-- Info Panel (Right in RTL) -->
+        <div class="contact-info-panel">
+          <!-- Dark Green Contact Info Card -->
+          <div class="contact-info-card-dark y-u-rounded-l y-u-p-32">
+            <h2 class="y-u-text-xl y-u-font-bold y-u-m-b-32 y-u-text-white">معلومات الاتصال</h2>
+
+            <div class="info-item y-u-flex y-u-items-center y-u-gap-16 y-u-m-b-24">
+              <div class="info-icon-circle">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+              <div class="info-content">
+                <p class="y-u-text-s y-u-text-white-50">الهاتف</p>
+                <p class="y-u-text-m y-u-font-bold y-u-text-white" dir="ltr">+966 50 123 4567</p>
+              </div>
+            </div>
+
+            <div class="info-item y-u-flex y-u-items-center y-u-gap-16 y-u-m-b-24">
+              <div class="info-icon-circle">
+                <i class="fa-regular fa-envelope"></i>
+              </div>
+              <div class="info-content">
+                <p class="y-u-text-s y-u-text-white-50">البريد الإلكتروني</p>
+                <p class="y-u-text-m y-u-font-bold y-u-text-white">info@workforce.com</p>
+              </div>
+            </div>
+
+            <div class="info-item y-u-flex y-u-items-center y-u-gap-16">
+              <div class="info-icon-circle">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+              <div class="info-content">
+                <p class="y-u-text-s y-u-text-white-50">العنوان</p>
+                <p class="y-u-text-m y-u-font-bold y-u-text-white">الرياض، المملكة العربية السعودية</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Working Hours Card -->
+          <div class="working-hours-card y-u-rounded-l y-u-p-32 white-card">
+            <h3 class="y-u-text-l y-u-font-bold y-u-m-b-24">ساعات العمل</h3>
+
+            <div class="hours-row y-u-flex y-u-justify-between y-u-m-b-16 y-u-pb-16 y-u-border-b">
+              <span class="y-t-muted">السبت - الخميس</span>
+              <span class="y-u-font-bold" dir="ltr">8:00 ص - 6:00 م</span>
+            </div>
+
+            <div class="hours-row y-u-flex y-u-justify-between">
+              <span class="y-t-muted">الجمعة</span>
+              <span class="y-u-font-bold">مغلق</span>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </section>
+
+
+
+
+
+
+
 
   </main>
 
@@ -441,6 +671,7 @@
   <y-footer></y-footer>
 
   <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/dropdown.js"></script>
 </body>
 
 </html>
