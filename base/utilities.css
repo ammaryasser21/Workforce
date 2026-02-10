@@ -658,12 +658,12 @@ canvas {
   font-size: var(--y-font-xs);
 }
 
-.y-u-text-s {
+.y-u-text-s, .y-u-text-sm{
   font-size: var(--y-font-s);
 }
 
 @media (max-width: 480px) {
-  .y-u-text-xs {
+  .y-u-text-xs, .y-u-text-sm {
     font-size: var(--y-font-xs);
   }
 }
@@ -698,22 +698,22 @@ canvas {
   }
 }
 
-.y-u-text-xxl {
+.y-u-text-xxl, .y-u-text-3xl{
   font-size: var(--y-font-xxl);
 }
 
 @media (max-width: 480px) {
-  .y-u-text-xxl {
+  .y-u-text-xxl, .y-u-text-3xl {
     font-size: var(--y-font-l);
   }
 }
 
-.y-u-text-xxxl {
+.y-u-text-xxxl, .y-u-text-4xl {
   font-size: var(--y-font-xxxl);
 }
 
 @media (max-width: 480px) {
-  .y-u-text-xxxl {
+  .y-u-text-xxxl, .y-u-text-4xl {
     font-size: var(--y-font-xl);
   }
 }
@@ -743,19 +743,19 @@ canvas {
 }
 
 .y-u-font-bold {
-  font-weight: var(--y-text-bold);
+  font-weight: var(--y-text-b);
 }
 
 .y-u-font-medium {
-  font-weight: var(--y-text-medium);
+  font-weight: var(--y-text-m);
 }
 
 .y-u-font-normal {
-  font-weight: var(--y-text-normal);
+  font-weight: var(--y-text-n);
 }
 
 .y-u-font-light {
-  font-weight: var(--y-text-light);
+  font-weight: var(--y-text-l);
 }
 
 .y-u-shadow-xs {
@@ -790,19 +790,19 @@ canvas {
   color: var(--y-color-muted);
 }
 
-.y-u-text-primary {
+.y-u-text-primary, .y-u-color-primary {
   color: var(--y-color-primary);
 }
 
-.y-u-text-secondary {
+.y-u-text-secondary, .y-u-color-secondary {
   color: var(--y-color-secondary);
 }
 
-.y-u-text-white {
+.y-u-text-white, .y-u-color-white {
   color: var(--y-color-txt-white);
 }
 
-.y-u-text-black {
+.y-u-text-black, .y-u-color-black {
   color: var(--y-color-txt);
 }
 

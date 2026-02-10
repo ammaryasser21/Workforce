@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>احجز العمالة المنزلية | Yamama</title>
+  <link rel="manifest" href="../manifest.json" />
+
+  <link rel="icon" href="../../assets/icon.png" />
+
+  <link rel="stylesheet" href="../../base/reset.css" />
+  <link rel="stylesheet" href="../../base/tokens.css" />
+  <link rel="stylesheet" href="../../base/utilities.css" />
+  <link rel="stylesheet" href="../../base/typography.css" />
+
+  <link rel="stylesheet" href="../../components/forms.css" />
+  <link rel="stylesheet" href="../../components/header.css" />
+  <link rel="stylesheet" href="../../components/footer.css" />
+  <link rel="stylesheet" href="../../components/buttons.css" />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <y-navbar></y-navbar>
+
+  <main>
+    <section class="book-section book-step1-section">
+      <div class="container y-u-max-w-1200 y-u-mx-auto">
+        <!-- Header -->
+        <div class="step-header">
+          <h1 class="step-title">إتمام الحجز</h1>
+          <p class="step-subtitle">أكمل البيانات التالية لتأكيد حجزك</p>
+          <div class="stepper">
+            <a href="../book-step1/index.html" class="step-item active">
+              <div class="step-icon"><i class="fa-solid fa-list-check"></i></div>
+              <span class="step-label">نوع الخدمة</span>
+            </a>
+            <div class="step-line"></div>
+            <a href="../book-step2/index.html" class="step-item">
+              <div class="step-icon"><i class="fa-regular fa-clock"></i></div>
+              <span class="step-label">معلومات الحجز</span>
+            </a>
+            <div class="step-line"></div>
+            <a href="../book-step3/index.html" class="step-item">
+              <div class="step-icon"><i class="fa-regular fa-user"></i></div>
+              <span class="step-label">معلومات العميل</span>
+            </a>
+            <div class="step-line"></div>
+            <a href="../book-step4/index.html" class="step-item">
+              <div class="step-icon"><i class="fa-regular fa-credit-card"></i></div>
+              <span class="step-label">الدفع</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="booking-layout">
+          <!-- Main Content (Service Selection) -->
+          <div class="booking-main">
+            <div class="service-selection-card">
+              <div class="card-header">
+                <h2 class="card-title"><i class="fa-regular fa-calendar-check"></i> اختر نوع الخدمة</h2>
+              </div>
+
+              <div class="service-types-grid">
+                <!-- Daily -->
+                <label class="service-type-option">
+                  <input type="radio" name="service_type" value="daily">
+                  <div class="service-content">
+                    <div class="service-icon"><i class="fa-regular fa-calendar-days"></i> <span
+                        class="calendar-date">17</span></div>
+                    <h3 class="service-name">حجز يومي</h3>
+                    <div class="service-price">250 ر.س</div>
+                    <div class="service-meta">الحد الأدنى: 1 يوم</div>
+                  </div>
+                </label>
+
+                <!-- Hourly -->
+                <label class="service-type-option">
+                  <input type="radio" name="service_type" value="hourly">
+                  <div class="service-content">
+                    <div class="service-icon"><i class="fa-regular fa-clock"></i></div>
+                    <h3 class="service-name">حجز بالساعة</h3>
+                    <div class="service-price">35 ر.س</div>
+                    <div class="service-meta">الحد الأدنى: 2 ساعات</div>
+                  </div>
+                </label>
+
+                <!-- Monthly -->
+                <label class="service-type-option">
+                  <input type="radio" name="service_type" value="monthly">
+                  <div class="service-content">
+                    <div class="service-icon"><i class="fa-regular fa-calendar"></i></div>
+                    <h3 class="service-name">حجز شهري</h3>
+                    <div class="service-price">2800 ر.س</div>
+                    <div class="service-meta">الحد الأدنى: 1 شهر</div>
+                  </div>
+                </label>
+
+                <!-- Weekly (Selected) -->
+                <label class="service-type-option">
+                  <input type="radio" name="service_type" value="weekly" checked>
+                  <div class="service-content">
+                    <div class="service-icon"><i class="fa-regular fa-calendar-check"></i> <span
+                        class="calendar-date">17</span></div>
+                    <h3 class="service-name">حجز أسبوعي</h3>
+                    <div class="service-price">1500 ر.س</div>
+                    <div class="service-meta">الحد الأدنى: 1 أسبوع</div>
+                  </div>
+                </label>
+              </div>
+
+              <div class="form-group">
+                <label class="form-label" id="duration-label">عدد الأسابيع</label>
+                <input type="number" value="4" class="form-input" id="duration-input" min="1">
+              </div>
+
+              <a href="../book-step2/index.html" class="btn main-button center fw">
+                التالي <i class="fa-solid fa-arrow-left"></i>
+              </a>
+              
+            </div>
+          </div>
+
+          <!-- Sidebar (Summary) -->
+          <aside class="booking-sidebar">
+            <div class="summary-card">
+              <h2 class="summary-title">ملخص الحجز</h2>
+              <div class="worker-profile">
+                <div class="worker-header">
+                  <img src="../../assets/job.jpg" alt="Worker" class="worker-avatar">
+                  <div class="worker-info-text">
+                    <h3 class="worker-name">فاطمة الزهراء</h3>
+                    <div class="worker-origin">
+                      <img src="../../assets/philippines-flag.png" alt="Philippines" class="flag-icon">
+                      <span>الفلبين</span>
+                    </div>
+                  </div>
+                  <div class="worker-rating">
+                    <span class="rating-value">4.9</span>
+                    <i class="fa-solid fa-star"></i>
+                    <span class="rating-count">(127)</span>
+                  </div>
+                </div>
+                
+                <div class="worker-tags">
+                  <span class="tag">طبخ</span>
+                  <span class="tag">تنظيف</span>
+                  <span class="tag">غسيل</span>
+                </div>
+              </div>
+
+              <div class="booking-info-rows">
+                <div class="info-row">
+                  <span class="label">نوع الخدمة:</span>
+                  <span class="value" id="summary-service-type">حجز أسبوعي</span>
+                </div>
+                <div class="info-row">
+                  <span class="label">المدة:</span>
+                  <span class="value" id="summary-duration">4 أسابيع</span>
+                </div>
+              </div>
+
+              <div class="price-breakdown">
+                <div class="price-row">
+                  <span class="label">المبلغ الأساسي:</span>
+                  <span class="value" id="summary-base-price">6000 ر.س</span>
+                </div>
+                <div class="price-row">
+                  <span class="label">ضريبة القيمة المضافة (15%):</span>
+                  <span class="value" id="summary-vat">900.00 ر.س</span>
+                </div>
+                <div class="total-row">
+                  <span class="label">المجموع:</span>
+                  <span class="value" id="summary-total">6900.00 ر.س</span>
+                </div>
+              </div>
+
+              <ul class="features-list">
+                <li><i class="fa-solid fa-check"></i> استبدال مجاني في حالة عدم الرضا</li>
+                <li><i class="fa-solid fa-check"></i> دعم فني على مدار الساعة</li>
+                <li><i class="fa-solid fa-check"></i> تأمين شامل على الخدمة</li>
+              </ul>
+            </div>
+            <a href="../store/index.html" class="btn primary-button fw rounded"><i class="fa-solid fa-arrow-left"></i> العودة للوظائف</a>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <y-footer></y-footer>
+
+  <script src="../../js/y-app-init.js"></script>
+  <script src="../../js/book-step1.js"></script>
+</body>
+
+</html>

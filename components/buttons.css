@@ -20,6 +20,14 @@
   color: var(--y-color-bg);
   border: 1px solid var(--y-color-btn);
 }
+.primary-button {
+  background: var(--y-color-primary);
+  color: var(--y-color-bg);
+  border: 1px solid var(--y-color-primary);
+}
+.primary-button:hover {
+  background-color: var(--y-color-primary-dark);
+}
 
 .main-button:hover {
   background-color: var(--y-color-secondary-dark);
