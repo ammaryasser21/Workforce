@@ -23,7 +23,6 @@ header .logo img {
 
 .logo a {
   font-size: 24px;
-  font-weight: bolder;
 }
 
 header .logo ul.desktop-menu {
@@ -38,7 +37,7 @@ header .logo ul li a {
   font-size: 20px;
   line-height: 28px;
   padding: 12px 24px;
-  font-weight: 600;
+  font-weight: 500;
   transition: all 0.3s ease;
   display: block;
 }

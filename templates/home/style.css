@@ -510,6 +510,7 @@ box-shadow: 0px 10px 15px -3px #0000001A;
 
 .packages-section .package-icon-box span {
   font-size: 56px;
+  color: var(--y-color-primary);
 }
 
 .packages-section .package-features {

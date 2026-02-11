@@ -18,6 +18,7 @@
   <link rel="stylesheet" href="../../components/header.css" />
   <link rel="stylesheet" href="../../components/footer.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
+  <link rel="stylesheet" href="../../components/booking.css" />
 
   <link rel="stylesheet" href="./style.css" />
 
@@ -199,6 +200,15 @@
 
   <script src="../../js/y-app-init.js"></script>
   <script src="../../js/book-step1.js"></script>
+  <script src="../../js/book-validation.js"></script>
+  <script>
+    initBookingValidation({
+      nextBtnSelector: '.btn.main-button',
+      radios: ['service_type'],
+      numberInputs: [{ selector: '#duration-input', min: 1 }],
+      isLink: true
+    });
+  </script>
 </body>
 
 </html>

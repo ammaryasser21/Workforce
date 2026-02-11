@@ -19,6 +19,7 @@
   <link rel="stylesheet" href="../../components/footer.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
   <link rel="stylesheet" href="../../components/filters.css" />
+  <link rel="stylesheet" href="../../components/booking.css" />
 
   <link rel="stylesheet" href="./style.css" />
 
@@ -66,19 +67,19 @@
           <div class="booking-main">
             <div class="service-selection-card">
               <div class="card-header">
-                <h2 class="card-title"><i class="fa-regular fa-clock"></i> تفاصيل الحجز</h2>
+                <h2 class="card-title"><i class="fa-solid fa-clock"></i> تفاصيل الحجز</h2>
               </div>
 
               <form class="booking-form" action="../book-step3/index.html">
                 <!-- Date Input -->
                 <div class="form-group">
-                  <label class="form-label" for="start-date"><i class="fa-regular fa-calendar"></i> تاريخ البدء</label>
+                  <label class="form-label" for="start-date"><i class="fa-solid fa-calendar"></i> تاريخ البدء</label>
                   <input type="text" id="start-date" class="form-input date-input" placeholder="mm/dd/yyyy" onfocus="(this.type='date')" onblur="(this.type='text')">
                 </div>
 
                 <!-- Time Input -->
                 <div class="form-group">
-                  <label class="form-label" for="start-time"><i class="fa-regular fa-clock"></i> وقت البدء</label>
+                  <label class="form-label" for="start-time"><i class="fa-solid fa-clock"></i> وقت البدء</label>
                   <div class="custom-dropdown w-full">
                     <div class="dropdown-trigger btn-white">
                         <span class="dropdown-current"> اختر الوقت</span>
@@ -109,7 +110,7 @@
                     <a href="../book-step1/index.html" class="btn prev-step-btn">
                          السابق
                     </a>
-                    <button type="submit" class="btn next-step-btn">
+                    <button type="submit" class="btn next-step-btn" disabled>
                         التالي <i class="fa-solid fa-arrow-left"></i>
                     </button>
                 </div>
@@ -189,6 +190,14 @@
   <script src="../../js/y-app-init.js"></script>
   <script src="../../js/book-step1.js"></script>
   <script src="../../js/dropdown.js"></script>
+  <script src="../../js/book-validation.js"></script>
+  <script>
+    initBookingValidation({
+      nextBtnSelector: '.btn.next-step-btn',
+      inputs: ['#start-date'],
+      dropdowns: ['.custom-dropdown']
+    });
+  </script>
 </body>
 
 </html>

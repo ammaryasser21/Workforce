@@ -1,130 +1,12 @@
-.book-step1-section {
-  padding-block: var(--y-space-40);
-  background-color: var(--y-color-bg);
-  min-height: 100vh;
-}
-.booking-sidebar{
-  height: 100%;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-}
-/* Stepper */
-.step-header {
-  margin-bottom: var(--y-space-40);
-  text-align: center;
-}
+/* ============================================
+   Book Step 1 - Service Selection (Step-specific)
+   Common booking styles are in ../../components/booking.css
+   ============================================ */
 
-.step-title {
-  font-size: var(--y-font-xl);
-  font-weight: var(--y-text-b);
-  color: var(--y-color-primary-dark);
-  margin-bottom: var(--y-space-8);
-}
-
-.step-subtitle {
-  color: var(--y-color-muted);
-  font-size: var(--y-font-s);
-  margin-bottom: var(--y-space-32);
-}
-
-.stepper {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--y-space-16);
-  max-width: 600px;
-  margin-inline: auto;
-}
-
-.step-item {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: var(--y-space-8);
-  color: #cbcbcb; /* Inactive color */
-}
-
-.step-item.active {
-  color: var(--y-color-secondary);
-}
-
-.step-icon {
-  width: 50px;
-  height: 50px;
-  border-radius: 50%;
-  border: 1px solid currentColor;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  background-color: var(--y-color-header-footer);
-  font-size: 20px;
-  transition: var(--y-transition);
-}
-
-.step-item.active .step-icon {
-  background-color: var(--y-color-secondary);
-  color: var(--y-color-txt-white);
-  border-color: var(--y-color-secondary);
-  box-shadow: 0 4px 10px rgba(255, 140, 66, 0.3);
-}
-
-.step-label {
-  font-size: var(--y-font-xs);
-  font-weight: var(--y-text-m);
-}
-
-.step-line {
-  flex: 1;
-  height: 1px;
-  background-color: var(--y-color-border-white);
-  margin-top: -30px; /* Align with icon center roughly */
-}
-
-/* Layout */
-.booking-layout {
-  display: grid;
-  grid-template-columns: 1fr 340px;
-  gap: var(--y-space-32);
-  align-items: start;
-}
-
-@media (max-width: 992px) {
-  .booking-layout {
-    grid-template-columns: 1fr;
-  }
-
-  .booking-sidebar {
-    order: -1; /* Summary on top for mobile/tablet usually, or bottom. Image is desktop. Let's keep it consistent. */
-  }
-}
-
-/* Cards */
+/* Card padding override for step1 */
 .service-selection-card,
 .summary-card {
-  background-color: var(--y-color-header-footer);
-  border-radius: var(--y-radius-m);
   padding: var(--y-space-20);
-  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
-  border: 1px solid var(--y-color-border-white);
-}
-
-.card-header {
-  margin-bottom: var(--y-space-32);
-  border-bottom: 0;
-}
-
-.card-title {
-  font-size: var(--y-font-l);
-  font-weight: var(--y-text-b);
-  color: var(--y-color-primary-dark);
-  display: flex;
-  align-items: center;
-  gap: var(--y-space-8);
-}
-
-.card-title i {
-  color: var(--y-color-secondary);
 }
 
 /* Service Grid */
@@ -208,7 +90,7 @@
   font-weight: var(--y-text-b);
   color: var(--y-color-secondary);
   margin-bottom: var(--y-space-8);
-  direction: ltr; /* Ensure numbers display correctly if needed */
+  direction: ltr;
 }
 
 .service-meta {
@@ -216,7 +98,7 @@
   color: var(--y-color-muted);
 }
 
-/* Weeks Input */
+/* Number Input */
 .weeks-count-section {
   margin-bottom: var(--y-space-32);
 }
@@ -241,199 +123,14 @@
   font-size: var(--y-font-m);
   outline: none;
   transition: var(--y-transition);
-  text-align: left; /* Keep number aligned left or right as per design. Usually LTR for numbers but UI is RTL. */
+  text-align: left;
   direction: ltr;
-  padding-right: var(--y-space-16); /* Add padding for RTL */
+  padding-right: var(--y-space-16);
 }
 
 .number-input:focus {
   border-color: var(--y-color-secondary);
   box-shadow: 0 0 0 2px var(--y-color-secondary-subtle);
-}
-
-.next-step-btn {
-  width: 100%;
-  padding: var(--y-space-16);
-  font-size: var(--y-font-m);
-  border-radius: var(--y-radius-s);
-  background-color: var(--y-color-secondary);
-  color: white;
-  border: none;
-  font-weight: var(--y-text-b);
-  cursor: pointer;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  gap: var(--y-space-8);
-  transition: var(--y-transition);
-}
-
-.next-step-btn:hover {
-  background-color: var(--y-color-secondary-dark);
-}
-
-/* Summary Card Styles */
-.summary-title {
-  font-size: var(--y-font-l);
-  font-weight: var(--y-text-b);
-  color: var(--y-color-primary-dark);
-  margin-bottom: var(--y-space-24);
-  text-align: right;
-  padding-bottom: var(--y-space-16);
-  border-bottom: 1px solid var(--y-color-border-white);
-}
-
-.worker-profile {
-  margin-bottom: var(--y-space-24);
-}
-
-.worker-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: var(--y-space-8);
-}
-
-.worker-info-text {
-  text-align: right;
-}
-
-.worker-name {
-  font-size: var(--y-font-m);
-  font-weight: var(--y-text-b);
-  color: var(--y-color-primary-dark);
-  margin-bottom: 4px;
-}
-
-.worker-origin {
-  display: flex;
-  align-items: center;
-  gap: var(--y-space-8);
-  font-size: var(--y-font-xs);
-  color: var(--y-color-muted);
-}
-
-.flag-icon {
-  width: 18px;
-  height: 12px;
-  object-fit: cover;
-  border-radius: 2px;
-}
-
-.worker-avatar {
-  width: 64px;
-  height: 64px;
-  border-radius: 50%;
-  object-fit: cover;
-}
-
-.worker-rating {
-  display: flex;
-  align-items: center;
-  gap: var(--y-space-4);
-  font-size: var(--y-font-xs);
-  margin-bottom: var(--y-space-16);
-  justify-content: flex-end; /* Align right in RTL */
-}
-
-.worker-rating i {
-  color: var(--y-color-star);
-  font-size: 14px;
-}
-
-.rating-value {
-    font-weight: bold;
-    color: var(--y-color-txt);
-}
-
-.rating-count {
-    color: var(--y-color-muted);
-}
-
-.worker-tags {
-  display: flex;
-  gap: var(--y-space-8);
-
-  flex-wrap: wrap;
-}
-
-.tag {
-  background-color: #FFF0E6;
-  color: var(--y-color-secondary);
-  padding: 4px 12px;
-  border-radius: var(--y-radius-xl);
-  font-size: var(--y-font-xs);
-  font-weight: var(--y-text-m);
-}
-
-.booking-info-rows {
-  margin-bottom: var(--y-space-24);
-  padding-top: var(--y-space-24);
-  border-top: 1px solid var(--y-color-border-white);
-}
-
-.info-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--y-space-12);
-  font-size: var(--y-font-s);
-}
-
-.info-row .label {
-  color: var(--y-color-muted);
-}
-
-.info-row .value {
-  font-weight: var(--y-text-b);
-  color: var(--y-color-primary-dark);
-}
-
-.price-breakdown {
-  background-color: var(--y-color-bg);
-  padding: var(--y-space-16);
-  border-radius: var(--y-radius-s);
-  margin-bottom: var(--y-space-24);
-}
-
-.price-row {
-  display: flex;
-  justify-content: space-between;
-  margin-bottom: var(--y-space-8);
-  font-size: var(--y-font-xs);
-  color: var(--y-color-muted);
-  font-weight: var(--y-text-m);
-}
-
-.total-row {
-  display: flex;
-  justify-content: space-between;
-  margin-top: var(--y-space-12);
-  padding-top: var(--y-space-12);
-  border-top: 1px solid rgba(0,0,0,0.05);
-  font-weight: var(--y-text-b);
-  font-size: var(--y-font-l);
-  color: var(--y-color-secondary);
-  align-items: center;
-}
-
-.features-list {
-  list-style: none;
-  padding: 0;
-}
-
-.features-list li {
-  display: flex;
-  align-items: center;
-  gap: var(--y-space-8);
-  font-size: var(--y-font-xs);
-  color: var(--y-color-muted);
-  margin-bottom: var(--y-space-8);
-  font-weight: var(--y-text-m);
-}
-
-.features-list li i {
-  color: var(--y-color-secondary);
-  font-size: 14px;
 }
 
 @media (max-width: 600px) {

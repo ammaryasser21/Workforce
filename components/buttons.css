@@ -145,6 +145,13 @@
   border-color: var(--y-color-primary);
 }
 
+.btn:disabled,
+.btn.disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
 @media (max-width: 768px) {
   .btn {
     font-size: var(--y-space-16) !important;

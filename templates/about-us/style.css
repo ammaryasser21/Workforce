@@ -5,7 +5,7 @@
   padding-block: var(--y-space-80);
   border-radius: var(--y-radius-0);
   overflow: hidden;
-  margin-top: var(--y-space-104);
+  margin-top: var(--y-space-160) !important;
 }
 
 .about-grid {
