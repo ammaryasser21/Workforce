@@ -275,7 +275,7 @@
 
 /* Filters Sidebar */
 .filters-sidebar {
-  background: transparent;
+  background: white;
   border-radius: 20px;
   padding: 24px;
   box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
@@ -284,8 +284,90 @@
 
 .filters-header {
   margin-bottom: 24px;
-  padding-bottom: 16px;
-  border-bottom: 2px solid #f0f0f0;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.filters-title {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--y-color-primary);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.filters-title i {
+  font-size: 22px;
+}
+
+.clear-filters-btn {
+  width: 100%;
+  padding: 14px;
+  border-radius: 14px;
+  border: none;
+  background-color: #E53935;
+  color: white;
+  font-size: 17px;
+  font-weight: 700;
+  cursor: pointer;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: all 0.2s ease;
+  font-family: inherit;
+}
+
+.clear-filters-btn.visible {
+  display: flex;
+}
+
+.clear-filters-btn:hover {
+  background-color: #C62828;
+}
+
+.clear-filters-btn i {
+  font-size: 16px;
+}
+
+/* Search Filter Input */
+.search-input-wrapper {
+  position: relative;
+}
+
+.search-filter-input {
+  width: 100%;
+  padding: 14px 18px;
+  padding-left: 44px;
+  border: 1.5px solid #E0E0E0;
+  border-radius: 14px;
+  font-size: 15px;
+  font-family: inherit;
+  color: var(--y-color-primary);
+  background: white;
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.search-filter-input::placeholder {
+  color: #BDBDBD;
+  font-weight: 500;
+}
+
+.search-filter-input:focus {
+  border-color: var(--y-color-secondary);
+}
+
+.search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #BDBDBD;
+  font-size: 16px;
+  pointer-events: none;
 }
 
 .filter-group {
@@ -349,19 +431,6 @@
   display: flex;
   align-items: center;
   gap: 4px;
-}
-
-/* Pill Style Filters */
-.filter-option.pill-style {
-  display: inline-flex;
-  width: auto;
-  padding: 8px 16px;
-  border-radius: 50px;
-}
-
-.filter-options .pill-style {
-  flex-direction: row;
-  flex-wrap: wrap;
 }
 
 /* Rating Options */
@@ -430,4 +499,223 @@
     grid-template-columns: 1fr;
     gap: 16px;
   }
+}
+
+/* ==========================================================================
+   UPDATED FILTERS CSS
+   ========================================================================== */
+
+/* Nationality Filter List Redesign */
+.nationality-list {
+  display: flex;
+  /* flex-direction: column; */
+  gap: 0;
+  max-height: 260px;
+  overflow-y: auto;
+  padding-left: 12px;
+  padding-right: 4px;
+}
+
+/* Custom Scrollbar for Webkit */
+.nationality-list::-webkit-scrollbar {
+  width: 8px;
+}
+
+.nationality-list::-webkit-scrollbar-track {
+  background: #E0E0E0;
+  border-radius: 10px;
+  margin-block: 4px;
+}
+
+.nationality-list::-webkit-scrollbar-thumb {
+  background: var(--y-color-primary); /* Dark Green */
+  border-radius: 10px;
+}
+
+.filter-option.list-item {
+  border: none;
+  background: transparent;
+  padding: 12px 0;
+  margin: 0;
+  width: 100%;
+  border-radius: 0;
+  display: flex;
+  flex-direction: row-reverse;
+  justify-content: start;
+}
+
+.filter-option.list-item:hover {
+  background: transparent;
+}
+
+.filter-option.list-item .option-text {
+  font-size: 18px; /* Larger font as per image */
+  font-weight: 600;
+  color: var(--y-color-primary);
+  display: block;
+}
+
+/* Custom Checkbox Visual */
+.checkbox-visual {
+  width: 24px;
+  height: 24px;
+  border: 1px solid #BDBDBD;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  background-color: white;
+}
+
+/* Checked State */
+.filter-option.list-item input:checked + .checkbox-visual {
+  background-color: var(--y-color-secondary); /* Orange */
+  border-color: var(--y-color-secondary);
+}
+
+.filter-option.list-item input:checked + .checkbox-visual::after {
+  content: '\f00c'; /* FontAwesome Check */
+  font-family: "Font Awesome 6 Free";
+  font-weight: 900;
+  color: white;
+  font-size: 14px;
+}
+
+/* Hover effect for checkbox border */
+.filter-option.list-item:hover .checkbox-visual {
+  border-color: var(--y-color-secondary);
+}
+
+/* Pill Style Filters Redesign (Skills) */
+.filter-options .pill-style {
+  flex-direction: row;
+  flex-wrap: wrap;
+}
+
+.filter-option.pill-style {
+  display: inline-flex;
+  width: auto;
+  padding: 8px 20px;
+  border-radius: 50px;
+  background-color: #FFF3E0; /* Light Orange Background */
+  border: 1px solid #FFCCBC; /* Light Orange Border */
+  transition: all 0.2s ease;
+  margin-bottom: 0;
+}
+
+.filter-option.pill-style:hover {
+  background-color: #FFE0B2;
+  border-color: var(--y-color-secondary);
+}
+
+.filter-option.pill-style .option-text {
+  color: var(--y-color-secondary); /* Orange Text */
+  font-weight: 600;
+  font-size: 15px;
+  display: block;
+}
+
+/* Checked State for Pills */
+.filter-option.pill-style:has(input:checked) {
+  background-color: var(--y-color-secondary); /* Solid Orange */
+  border-color: var(--y-color-secondary);
+}
+
+.filter-option.pill-style input:checked ~ .option-text {
+  color: white;
+}
+/* Green Pill Style Filters (Categories) */
+.filter-option.pill-green {
+  display: inline-flex;
+  width: auto;
+  padding: 8px 20px;
+  border-radius: 50px;
+  background-color: #EFF5F5; /* Light Greenish Grey */
+  border: 1px solid #CFD8DC; /* Light Border */
+  transition: all 0.2s ease;
+  margin-bottom: 0;
+  cursor: pointer;
+}
+
+.filter-option.pill-green:hover {
+  background-color: #E0F2F1;
+  border-color: var(--y-color-primary);
+}
+
+.filter-option.pill-green .option-text {
+  color: var(--y-color-primary); /* Dark Green Text */
+  font-weight: 700;
+  font-size: 15px;
+  display: block;
+}
+
+/* Checked State for Green Pills */
+.filter-option.pill-green:has(input:checked) {
+  background-color: var(--y-color-primary); /* Solid Dark Green */
+  border-color: var(--y-color-primary);
+}
+
+.filter-option.pill-green input:checked ~ .option-text {
+  color: white;
+}
+
+/* Rating List Redesign */
+.rating-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.rating-list-item {
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: 12px;
+  padding: 12px 0;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.rating-list-item input {
+  display: none;
+}
+
+.rating-text {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--y-color-primary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rating-text i {
+  color: var(--y-color-secondary);
+  font-size: 16px;
+}
+
+/* Custom Radio Visual */
+.radio-visual {
+  width: 22px;
+  height: 22px;
+  border: 2px solid #BDBDBD;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.2s ease;
+  flex-shrink: 0;
+  background-color: white;
+}
+
+.rating-list-item input:checked + .radio-visual {
+  border-color: var(--y-color-secondary);
+  background-color: var(--y-color-secondary);
+  box-shadow: inset 0 0 0 3px white;
+}
+
+.rating-list-item:hover .radio-visual {
+  border-color: var(--y-color-secondary);
 }

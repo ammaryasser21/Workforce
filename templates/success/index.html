@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تم الحجز بنجاح | Yamama</title>
+  <link rel="manifest" href="../manifest.json" />
+
+  <link rel="icon" href="../../assets/icon.png" />
+
+  <link rel="stylesheet" href="../../base/reset.css" />
+  <link rel="stylesheet" href="../../base/tokens.css" />
+  <link rel="stylesheet" href="../../base/utilities.css" />
+  <link rel="stylesheet" href="../../base/typography.css" />
+
+  <link rel="stylesheet" href="../../components/header.css" />
+  <link rel="stylesheet" href="../../components/footer.css" />
+  <link rel="stylesheet" href="../../components/buttons.css" />
+
+  <link rel="stylesheet" href="./style.css" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+  <y-navbar></y-navbar>
+
+  <main>
+    <section class="success-section">
+      <div class="container y-u-max-w-1200 y-u-mx-auto">
+        
+        <!-- Header -->
+        <div class="success-header">
+          <div class="success-icon-wrapper">
+            <i class="fa-solid fa-check"></i>
+          </div>
+          <h1 class="success-title">تم تأكيد حجزك بنجاح!</h1>
+          <p class="success-subtitle">شكراً لك على استخدام خدماتنا</p>
+          
+          <div class="operation-number-card">
+            <span class="op-label">رقم العملية</span>
+            <span class="op-value ltr-text">BK418401</span>
+          </div>
+        </div>
+
+        <div class="success-grid">
+          
+          <!-- Right Column (Details) - Visually Left in RTL -->
+          <div class="details-column">
+            
+            <!-- Worker Info -->
+            <div class="info-card">
+              <div class="card-header-row">
+                <h3 class="card-title"><i class="fa-regular fa-user"></i> معلومات العاملة</h3>
+              </div>
+              <div class="worker-details">
+                <div class="worker-image-container">
+                  <img src="../../assets/job.jpg" alt="Worker" class="worker-image">
+                  <div class="availability-badge">
+                    <i class="fa-solid fa-check"></i> متاحة
+                  </div>
+                </div>
+                <div class="worker-text">
+                  <h4 class="worker-name">فاطمة الزهراء</h4>
+                  
+                  <div class="worker-meta">
+                    <span class="worker-origin">
+                      <img src="../../assets/philippines-flag.png" alt="Philippines" class="flag-icon"> الفلبين
+                    </span>
+                    <div class="worker-badges-row">
+                      <span class="worker-rating"><i class="fa-solid fa-star"></i> 4.9</span>
+                      <span class="worker-verified"><i class="fa-solid fa-shield-halved"></i> موثقة</span>
+                    </div>
+                  </div>
+                </div>
+
+
+              </div>
+            </div>
+
+            <!-- Booking Details -->
+            <div class="info-card">
+              <div class="card-header-row">
+                <h3 class="card-title"><i class="fa-regular fa-calendar-check"></i> تفاصيل الحجز</h3>
+              </div>
+              <div class="booking-grid">
+                <div class="grid-item">
+                  <div class="item-content">
+                    <span class="item-label">نوع الخدمة</span>
+                    <span class="item-value">حجز بالساعة</span>
+                  </div>
+                  <div class="item-icon icon-service"><i class="fa-regular fa-calendar"></i></div>
+                </div>
+                <div class="grid-item">
+                  
+                  <div class="item-icon icon-date"><i class="fa-regular fa-calendar-days"></i></div>
+                  <div class="item-content">
+                    <span class="item-label">التاريخ</span>
+                    <span class="item-value ltr-text">2026 - 12 - 31</span>
+                  </div>
+                </div>
+                <div class="grid-item">
+                  <div class="item-icon icon-time"><i class="fa-regular fa-clock"></i></div>
+                  <div class="item-content">
+                    <span class="item-label">الوقت</span>
+                    <span class="item-value ltr-text">17:00</span>
+                  </div>
+                </div>
+                <div class="grid-item">
+                  <div class="item-icon icon-duration"><i class="fa-solid fa-hourglass-half"></i></div>
+                  <div class="item-content">
+                    <span class="item-label">المدة</span>
+                    <span class="item-value">4 ساعات</span>
+                  </div>
+                </div>
+              </div>
+              <div class="address-box">
+                <div class="address-icon icon-address"><i class="fa-solid fa-location-dot"></i></div>
+                <div class="address-content">
+                  <span class="address-label">العنوان</span>
+                  <span class="address-value">23، شارع الملك عبدالعزيز ، المدينة المنورة</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Customer Info -->
+            <div class="info-card">
+              <div class="card-header-row">
+                <h3 class="card-title"><i class="fa-solid fa-phone"></i> معلومات العميل</h3>
+              </div>
+              <div class="customer-grid">
+                <div class="customer-item">
+                  <div class="c-icon icon-user"><i class="fa-regular fa-user"></i></div>
+                  <div class="c-content">
+                    <span class="c-label">الاسم</span>
+                    <span class="c-value">محمد أحمد</span>
+                  </div>
+                </div>
+                <div class="customer-item">
+                  <div class="c-icon icon-phone-orange"><i class="fa-solid fa-phone"></i></div>
+                  <div class="c-content">
+                    <span class="c-label">رقم الجوال</span>
+                    <span class="c-value ltr-text">05 12345678</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Left Column (Payment) - Visually Right in RTL -->
+          <div class="summary-column">
+            <div class="payment-summary-card">
+              <div class="summary-header">
+                <h3 class="summary-title"><i class="fa-regular fa-credit-card"></i> ملخص الدفع</h3>
+              </div>
+              
+              <div class="summary-rows">
+                <div class="summary-row">
+                  <span class="s-label">طريقة الدفع</span>
+                  <span class="s-value">مدى</span>
+                </div>
+                <div class="summary-row">
+                  <span class="s-label">المبلغ الأساسي</span>
+                  <span class="s-value ltr-text">140.00 ر.س</span>
+                </div>
+                <div class="summary-row">
+                  <span class="s-label">ضريبة القيمة المضافة (15%)</span>
+                  <span class="s-value ltr-text">21.00 ر.س</span>
+                </div>
+              </div>
+
+              <div class="total-row">
+                <span class="total-label">المبلغ الإجمالي</span>
+                <span class="total-value ltr-text">161.00 ر.س</span>
+              </div>
+
+              <div class="success-badge">
+                <div class="badge-content">
+                  <i class="fa-solid fa-check"></i> تم الدفع بنجاح
+                  <span class="badge-sub">تم خصم المبلغ من حسابك</span>
+                </div>
+              </div>
+
+              <div class="guarantee-badge">
+                <div class="badge-content">
+                  <i class="fa-solid fa-shield-halved"></i> ضمان الجودة
+                  <span class="badge-sub">نضمن لك أفضل خدمة أو استرداد كامل المبلغ</span>
+                </div>
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        <div class="success-footer-section">
+          
+          <!-- Actions Buttons -->
+          <div class="actions-card">
+            <button class="btn btn-download"><i class="fa-solid fa-download"></i> تحميل الإيصال</button>
+            <button class="btn btn-share"><i class="fa-solid fa-share-nodes"></i> مشاركة الحجز</button>
+            <a href="../../index.html" class="btn btn-home"><i class="fa-solid fa-house"></i> العودة للرئيسية</a>
+          </div>
+
+          <!-- Next Steps -->
+          <div class="next-steps-container">
+            <h3 class="steps-title">الخطوات التالية</h3>
+            <div class="steps-grid">
+              <div class="step-card">
+                <div class="step-icon-wrapper icon-msg">
+                  <i class="fa-solid fa-mobile-screen"></i>
+                </div>
+                <h4 class="step-name">تأكيد الرسالة</h4>
+                <p class="step-desc">ستصل لك رسالة نصية بتفاصيل الحجز</p>
+              </div>
+
+              
+              <div class="step-card">
+                <div class="step-icon-wrapper icon-user">
+                  <i class="fa-solid fa-user"></i>
+                </div>
+                <h4 class="step-name">التواصل مع العاملة</h4>
+                <p class="step-desc">يمكنك التواصل معها قبل الموعد</p>
+              </div>
+              <div class="step-card">
+                <div class="step-icon-wrapper icon-star">
+                  <i class="fa-solid fa-star"></i>
+                </div>
+                <h4 class="step-name">تقييم الخدمة</h4>
+                <p class="step-desc">سنطلب منك تقييم الخدمة بعد الانتهاء</p>
+              </div>
+
+
+            </div>
+          </div>
+
+          <!-- Help Section -->
+          <div class="help-container">
+            <p class="help-text">هل تحتاج إلى مساعدة؟</p>
+            <div class="help-actions">
+              <a href="#" class="help-link whatsapp">
+                <i class="fa-brands fa-whatsapp"></i>
+                واتساب 
+              </a>
+              <span class="divider">|</span>
+              <a href="tel:920001234" class="help-link phone">
+                <i class="fa-solid fa-phone"></i>
+                <span class="ltr-text">920001234</span> 
+              </a>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <y-footer></y-footer>
+
+  <script src="../../js/y-app-init.js"></script>
+</body>
+
+</html>

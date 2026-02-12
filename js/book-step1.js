@@ -131,32 +131,7 @@ document.addEventListener('DOMContentLoaded', function () {
         else if (quantity === 2) durationText = `2 ${config.unit === 'ساعة' ? 'ساعتين' : (config.unit === 'يوم' ? 'يومين' : (config.unit === 'شهر' ? 'شهرين' : 'أسبوعين'))}`;
         else if (quantity >= 3 && quantity <= 10) durationText = `${quantity} ${config.plural}`;
         else durationText = `${quantity} ${config.unit}`; // 11+ often singular accusative in Arabic, using unit as singular or plural depends, but 'unit' is singular form here.
-        // Let's refine based on typical usage:
-        // 1 day: 1 يوم
-        // 2 days: 2 يومين
-        // 3-10 days: 3 أيام
-        // 11+ days: 11 يوم
         
-        // Using the config provided:
-        if (quantity === 1) {
-            durationText = `1 ${config.unit}`;
-        } else if (quantity === 2) {
-             // hardcoded duals for simplicity
-             const duals = {
-                 'يوم': 'يومين',
-                 'ساعة': 'ساعتين',
-                 'شهر': 'شهرين',
-                 'أسبوع': 'أسبوعين'
-             };
-             durationText = `2 ${duals[config.unit]}`;
-        } else if (quantity >= 3 && quantity <= 10) {
-            durationText = `${quantity} ${config.plural}`;
-        } else {
-             // For 11+, typically singular
-             durationText = `${quantity} ${config.unit}`;
-             if (config.unit === 'ساعة') durationText = `${quantity} ساعة`; // Specific adjustments if needed
-        }
-
         if (summaryDuration) summaryDuration.textContent = durationText;
 
         // Format Currency
@@ -168,3 +143,13 @@ document.addEventListener('DOMContentLoaded', function () {
     // Run Initialization
     init();
 });
+
+// Initialize Validation
+if (typeof initBookingValidation === 'function') {
+    initBookingValidation({
+        nextBtnSelector: '.btn.main-button',
+        radios: ['service_type'],
+        numberInputs: [{ selector: '#duration-input', min: 1 }],
+        isLink: true
+    });
+}

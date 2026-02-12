@@ -16,7 +16,7 @@ body {
 body {
   margin: 0;
   line-height: var(--y-line-normal);
-  background: var(--y-color-bg);
+  background: linear-gradient(135deg, rgba(26, 77, 71, 0.05) 0%, rgba(255, 140, 66, 0.05) 100%);
   color: var(--y-color-txt);
   font-family: var(--y-font-sans);
   font-size: var(--y-text-md);
@@ -131,7 +131,7 @@ section h2 {
 
 .white-card {
   padding: var(--y-space-16);
-  background: var(--y-color-bg);
+  background: white;
   border-radius: var(--y-radius-m);
   box-shadow: var(--y-color-shadow);
   overflow: hidden;
