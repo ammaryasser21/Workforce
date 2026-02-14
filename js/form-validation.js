@@ -194,6 +194,42 @@
     ]);
   }
 
+  /* ================= PROFILE EDIT ================= */
+  const profileValidator = createValidator('#profile-form');
+  if (profileValidator) {
+    profileValidator
+      .addField('[name="fullname"]', [
+        { rule: 'required', errorMessage: 'الاسم الكامل مطلوب' },
+        { rule: 'minLength', value: 3, errorMessage: 'الاسم يجب أن يكون 3 أحرف على الأقل' },
+      ])
+      .addField('[name="email"]', [
+        { rule: 'required', errorMessage: 'البريد الإلكتروني مطلوب' },
+        { rule: 'email', errorMessage: 'الرجاء إدخال بريد إلكتروني صحيح' },
+      ])
+      .addField('[name="phone"]', [
+        { rule: 'required', errorMessage: 'رقم الجوال مطلوب' },
+        {
+          rule: 'customRegexp',
+          value: /^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$/,
+          errorMessage: 'رقم الجوال غير صحيح',
+        },
+      ])
+      .addField('[name="dob"]', [
+        { rule: 'required', errorMessage: 'تاريخ الميلاد مطلوب' },
+      ])
+      .onSuccess((event) => {
+        // Handle successful save (e.g., show toast, update read-only fields, exit edit mode)
+        console.log('Profile updated');
+        // We can dispatch a custom event or call a global function if needed, 
+        // but the form submission is handled in the inline script or we can prevent default here.
+        // Since createValidator likely doesn't prevent default automatically unless we tell it to,
+        // or JustValidate handles it.
+        // Actually, JustValidate's onSuccess receives the event.
+        // We'll handle the UI update in the page script by listening to submit or relying on this.
+        // For now, let's just let it be valid.
+      });
+  }
+
   /* ================= FINAL COMPLETE BUTTON ================= */
   const completeBtn = document.getElementById('complete-order-btn');
   if (completeBtn) {
