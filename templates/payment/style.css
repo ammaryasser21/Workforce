@@ -21,7 +21,7 @@
 
 .password-icon {
     left: var(--y-space-16);
-    top:28px;
+    top: 28px;
     transform: translateY(-50%);
     color: var(--y-color-muted);
     cursor: pointer;
@@ -80,10 +80,11 @@
     height: var(--y-space-20);
 }
 
-#credit-card-number{
+#credit-card-number {
     direction: ltr;
     text-align: right;
 }
+
 .summary-card {
     overflow: hidden;
     position: sticky;
@@ -150,8 +151,25 @@
 }
 
 @media (max-width: 768px) {
+    .payment-grid {
+        gap: var(--y-space-20);
+    }
+
     .border-card {
         padding: var(--y-space-16);
         margin-block: var(--y-space-12);
+        border-radius: var(--y-radius-s);
+    }
+}
+
+@media (max-width: 480px) {
+    .payment-grid {
+        gap: var(--y-space-16);
+    }
+
+    .border-card {
+        padding: var(--y-space-12);
+        margin-block: var(--y-space-8);
+        border-radius: var(--y-radius-xs);
     }
 }

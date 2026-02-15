@@ -1,5 +1,5 @@
 .btn {
-  font-size: var(--font-m);
+  font-size: var(--y-font-m);
   font-weight: var(--y-text-bold);
   padding: var(--y-space-10) var(--y-space-64);
   border-radius: var(--y-radius-m);
@@ -20,11 +20,13 @@
   color: var(--y-color-bg);
   border: 1px solid var(--y-color-btn);
 }
+
 .primary-button {
   background: var(--y-color-primary);
   color: var(--y-color-bg);
   border: 1px solid var(--y-color-primary);
 }
+
 .primary-button:hover {
   background-color: var(--y-color-primary-dark);
 }
@@ -60,9 +62,9 @@
 }
 
 .btn.outline-button {
-  background-color: #ffffffcc;
+  background-color: var(--y-color-white-cc);
   backdrop-filter: blur(10px);
-  color: var(--y-color-text);
+  color: var(--y-color-txt);
   border: 1px solid var(--y-color-primary);
 }
 
@@ -72,7 +74,7 @@
 }
 
 .btn.rounded {
-  border-radius: var(--y-space-64);
+  border-radius: var(--y-radius-xl);
 }
 
 .btn.center {
@@ -80,7 +82,7 @@
 }
 
 .btn.outline-button {
-  background-color: #ffffffcc;
+  background-color: var(--y-color-white-cc);
   backdrop-filter: blur(10px);
   color: var(--y-color-primary);
   border: 1px solid var(--y-color-primary);
@@ -88,7 +90,7 @@
 
 .btn.outline-button:hover {
   background-color: var(--y-color-primary);
-  color: var(--y-color-text);
+  color: var(--y-color-txt);
 }
 
 .btn.fit-width {
@@ -129,8 +131,8 @@
 .tab-btn {
   padding: var(--y-space-12) var(--y-space-32);
   border-radius: var(--y-radius-m);
-  border: 1px solid #eee;
-  background-color: #fcfdfc;
+  border: 1px solid var(--y-color-border-lighter);
+  background-color: var(--y-color-bg-input);
   color: var(--y-color-txt);
   font-size: var(--font-s);
   font-weight: var(--y-text-semibold);
@@ -174,5 +176,17 @@
     flex-shrink: 0;
     white-space: nowrap;
   }
+}
 
+@media (max-width: 480px) {
+  .btn {
+    font-size: var(--y-font-14) !important;
+    padding: 10px 18px;
+    border-radius: var(--y-radius-xs);
+  }
+
+  .tab-btn {
+    padding: var(--y-space-6) var(--y-space-12);
+    font-size: var(--y-font-xs);
+  }
 }

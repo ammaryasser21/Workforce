@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>احجز العمالة المنزلية | Yamama</title>
+  <title>Workforce</title>
   <link rel="manifest" href="../manifest.json" />
 
   <link rel="icon" href="../../assets/icon.png" />
@@ -35,7 +35,6 @@
   <main>
     <section class="book-section book-step1-section">
       <div class="container y-u-max-w-1200 y-u-mx-auto">
-        <!-- Header -->
         <div class="step-header">
           <h1 class="step-title">إتمام الحجز</h1>
           <p class="step-subtitle">أكمل البيانات التالية لتأكيد حجزك</p>
@@ -63,19 +62,15 @@
         </div>
 
         <div class="booking-layout">
-          <!-- Main Content (Service Selection) -->
           <div class="booking-main">
             <div class="service-selection-card">
               <div class="card-header">
                 <h2 class="card-title"><i class="fa-solid fa-credit-card"></i> معلومات الدفع</h2>
               </div>
 
-              <form class="booking-form" action="../success/index.html">
-
-                <!-- Payment Method -->
+              <form id="booking-step4-form" class="booking-form" action="../success/index.html" novalidate>
                 <!-- Payment Method Selection -->
                 <div class="payment-methods-grid">
-                  <!-- Pay on Delivery -->
                   <label class="payment-option">
                     <input type="radio" name="payment_method" value="cash">
                     <div class="payment-card-content">
@@ -86,8 +81,6 @@
                       </div>
                     </div>
                   </label>
-
-                  <!-- Bank Transfer -->
                   <label class="payment-option">
                     <input type="radio" name="payment_method" value="bank_transfer">
                     <div class="payment-card-content">
@@ -98,8 +91,6 @@
                       </div>
                     </div>
                   </label>
-
-                  <!-- Credit Card -->
                   <label class="payment-option">
                     <input type="radio" name="payment_method" value="credit_card" checked>
                     <div class="payment-card-content">
@@ -111,8 +102,6 @@
                     </div>
                   </label>
                 </div>
-
-                <!-- Credit Card Form -->
                 <div class="payment-details-card" id="credit-card-details">
                   <div class="details-header">
                     <h3 class="details-title"><i class="fa-regular fa-credit-card"></i> بيانات البطاقة</h3>
@@ -120,51 +109,48 @@
 
                   <div class="form-group">
                     <label class="form-label">رقم البطاقة</label>
-                    <input type="text" class="form-input ltr-input" placeholder="1234 5678 9012 3456" maxlength="19">
+                    <input type="text" name="card-number" class="form-input ltr-input" placeholder="1234 5678 9012 3456"
+                      maxlength="19" minlength="16" inputmode="numeric" autocomplete="cc-number">
                   </div>
 
                   <div class="form-group">
                     <label class="form-label">اسم حامل البطاقة</label>
-                    <input type="text" class="form-input" placeholder="الاسم كما هو مكتوب على البطاقة">
+                    <input type="text" name="card-holder" class="form-input"
+                      placeholder="الاسم كما هو مكتوب على البطاقة" minlength="3" autocomplete="cc-name">
                   </div>
 
                   <div class="form-row-2">
                     <div class="form-group">
-                        <label class="form-label">تاريخ الانتهاء</label>
-                        <input type="text" class="form-input ltr-input" placeholder="MM/YY" maxlength="5">
+                      <label class="form-label">تاريخ الانتهاء</label>
+                      <input type="text" name="card-expiry" class="form-input ltr-input" placeholder="MM/YY"
+                        maxlength="5" pattern="(0[1-9]|1[0-2])/[0-9]{2}" autocomplete="cc-exp">
                     </div>
                     <div class="form-group">
-                        <label class="form-label">CVV</label>
-                        <input type="text" class="form-input ltr-input" placeholder="123" maxlength="3">
+                      <label class="form-label">CVV</label>
+                      <input type="text" name="card-cvv" class="form-input ltr-input" placeholder="123" maxlength="3"
+                        minlength="3" inputmode="numeric" autocomplete="cc-csc">
                     </div>
                   </div>
-
-                  <!-- Credit Card Visual -->
                   <div class="credit-card-visual">
                     <div class="card-top">
-                        <div class="card-type-icon">
-                            <i class="fa-regular fa-credit-card"></i>
-                        </div>
-                        <div class="card-brand-text">فيزا / ماستركارد / مدى</div>
+                      <div class="card-type-icon">
+                        <i class="fa-regular fa-credit-card"></i>
+                      </div>
+                      <div class="card-brand-text">فيزا / ماستركارد / مدى</div>
                     </div>
                     <div class="card-number-display">•••• •••• •••• ••••</div>
                     <div class="card-bottom">
-                        <div class="card-info-group right">
-                            <span class="card-label">حامل البطاقة</span>
-                            <span class="card-value">الاسم الكامل</span>
-                        </div>
-                        <div class="card-info-group left">
-                            <span class="card-label">ينتهي في</span>
-                            <span class="card-value">MM/YY</span>
-                        </div>
+                      <div class="card-info-group right">
+                        <span class="card-label">حامل البطاقة</span>
+                        <span class="card-value">الاسم الكامل</span>
+                      </div>
+                      <div class="card-info-group left">
+                        <span class="card-label">ينتهي في</span>
+                        <span class="card-value">MM/YY</span>
+                      </div>
                     </div>
                   </div>
                 </div>
-
-
-                
-
-                <!-- Bank Transfer Details (Hidden by default) -->
                 <div class="payment-details-card hidden" id="bank-transfer-details">
                   <div class="details-header">
                     <h3 class="details-title"><i class="fa-solid fa-building-columns"></i> معلومات التحويل البنكي</h3>
@@ -172,40 +158,40 @@
 
                   <div class="bank-info-card">
                     <div class="bank-row">
-                        <span class="bank-label">اسم البنك:</span>
-                        <span class="bank-value">البنك الأهلي السعودي</span>
+                      <span class="bank-label">اسم البنك:</span>
+                      <span class="bank-value">البنك الأهلي السعودي</span>
                     </div>
                     <div class="bank-row">
-                        <span class="bank-label">اسم الحساب:</span>
-                        <span class="bank-value">شركة خدمات العمالة المنزلية</span>
+                      <span class="bank-label">اسم الحساب:</span>
+                      <span class="bank-value">شركة خدمات العمالة المنزلية</span>
                     </div>
                     <div class="bank-row">
-                        <span class="bank-label">رقم الحساب:</span>
-                        <span class="bank-value ltr-text">10012345678</span>
+                      <span class="bank-label">رقم الحساب:</span>
+                      <span class="bank-value ltr-text">10012345678</span>
                     </div>
                     <div class="bank-row">
-                        <span class="bank-label">رقم الآيبان:</span>
-                        <span class="bank-value ltr-text">SA0310000010012345678901</span>
+                      <span class="bank-label">رقم الآيبان:</span>
+                      <span class="bank-value ltr-text">SA0310000010012345678901</span>
                     </div>
                   </div>
 
                   <div class="instruction-box orange">
                     <div class="box-icon"><i class="fa-solid fa-shield-halved"></i></div>
                     <div class="box-content">
-                        <h4 class="box-title">تعليمات مهمة:</h4>
-                        <ul class="box-list">
-                            <li>يرجى إرفاق رقم الحجز في وصف التحويل</li>
-                            <li>سيتم تأكيد الحجز خلال 24 ساعة من استلام التحويل</li>
-                            <li>يرجى إرسال إيصال التحويل عبر الواتساب: <span class="ltr-text">920001234</span></li>
-                        </ul>
+                      <h4 class="box-title">تعليمات مهمة:</h4>
+                      <ul class="box-list">
+                        <li>يرجى إرفاق رقم الحجز في وصف التحويل</li>
+                        <li>سيتم تأكيد الحجز خلال 24 ساعة من استلام التحويل</li>
+                        <li>يرجى إرسال إيصال التحويل عبر الواتساب: <span class="ltr-text">920001234</span></li>
+                      </ul>
                     </div>
                   </div>
 
                   <div class="instruction-box yellow">
                     <div class="box-icon"><i class="fa-solid fa-triangle-exclamation"></i></div>
                     <div class="box-content">
-                        <h4 class="box-title">تنبيه</h4>
-                        <p class="box-text">الحجز لن يتم تفعيله إلا بعد تأكيد استلام المبلغ المحول</p>
+                      <h4 class="box-title">تنبيه</h4>
+                      <p class="box-text">الحجز لن يتم تفعيله إلا بعد تأكيد استلام المبلغ المحول</p>
                     </div>
                   </div>
                 </div>
@@ -220,30 +206,27 @@
                     <p>جميع معلومات الدفع محمية بأحدث تقنيات التشفير SSL 256-bit ولن يتم مشاركتها مع أي طرف ثالث</p>
                   </div>
                 </div>
-               <!-- Actions -->
                 <div class="form-actions">
-                    <a href="../book-step3/index.html" class="btn prev-step-btn">
-                         السابق
-                    </a>
-                    <button type="submit" class="btn next-step-btn" disabled>
-                        التالي <i class="fa-solid fa-arrow-left"></i>
-                    </button>
+                  <a href="../book-step3/index.html" class="btn prev-step-btn">
+                    السابق
+                  </a>
+                  <button type="submit" class="btn next-step-btn" disabled>
+                    التالي <i class="fa-solid fa-arrow-left"></i>
+                  </button>
                 </div>
               </form>
             </div>
           </div>
-
-          <!-- Sidebar (Summary) -->
           <aside class="booking-sidebar">
             <div class="summary-card">
               <h2 class="summary-title">ملخص الحجز</h2>
               <div class="worker-profile">
                 <div class="worker-header">
-                  <img src="../../assets/job.jpg" alt="Worker" class="worker-avatar">
+                  <img src="../../assets/job.jpg" alt="صورة العاملة - ملخص الحجز" class="worker-avatar">
                   <div class="worker-info-text">
                     <h3 class="worker-name">فاطمة الزهراء</h3>
                     <div class="worker-origin">
-                      <img src="../../assets/philippines-flag.png" alt="Philippines" class="flag-icon">
+                      <img src="../../assets/philippines-flag.png" alt="علم الفلبين" class="flag-icon">
                       <span>الفلبين</span>
                     </div>
                   </div>
@@ -253,7 +236,7 @@
                     <span class="rating-count">(127)</span>
                   </div>
                 </div>
-                
+
                 <div class="worker-tags">
                   <span class="tag">طبخ</span>
                   <span class="tag">تنظيف</span>
@@ -293,7 +276,8 @@
                 <li><i class="fa-solid fa-check"></i> تأمين شامل على الخدمة</li>
               </ul>
             </div>
-            <a href="../store/index.html" class="btn primary-button fw rounded"><i class="fa-solid fa-arrow-left"></i> العودة للوظائف</a>
+            <a href="../store/index.html" class="btn primary-button fw rounded"><i class="fa-solid fa-arrow-left"></i>
+              العودة للوظائف</a>
           </aside>
         </div>
       </div>
@@ -302,6 +286,8 @@
 
   <y-footer></y-footer>
 
+  <script src="https://unpkg.com/just-validate@4.3.0/dist/just-validate.production.min.js"></script>
+  <script src="../../js/form-validation.js"></script>
   <script src="../../js/y-app-init.js"></script>
   <script src="../../js/book-step1.js"></script>
   <script src="../../js/dropdown.js"></script>

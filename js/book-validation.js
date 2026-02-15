@@ -1,17 +1,4 @@
-/**
- * Booking Step Form Validation
- * Disables the next button until all required fields have values.
- *
- * Usage:
- *   initBookingValidation({
- *     nextBtnSelector: '.btn.next-step-btn',
- *     inputs:       ['#name', '#phone'],        // required text/email/tel inputs
- *     numberInputs: [{ selector: '#qty', min: 1 }], // required number inputs
- *     radios:       ['service_type'],            // required radio group names
- *     dropdowns:    ['.custom-dropdown'],         // required custom dropdowns
- *     isLink:       false                        // true if next button is an <a> tag
- *   });
- */
+
 function initBookingValidation(config) {
   document.addEventListener('DOMContentLoaded', function () {
     var nextBtn = document.querySelector(config.nextBtnSelector);
@@ -20,9 +7,7 @@ function initBookingValidation(config) {
     var isLink = config.isLink || false;
 
     function validateStep() {
-      var isValid = true;
-
-      // Validate text/email/tel inputs
+      var isValid = true;
       if (config.inputs) {
         config.inputs.forEach(function (selector) {
           var input = document.querySelector(selector);
@@ -30,9 +15,7 @@ function initBookingValidation(config) {
             isValid = false;
           }
         });
-      }
-
-      // Validate number inputs with min value
+      }
       if (config.numberInputs) {
         config.numberInputs.forEach(function (item) {
           var input = document.querySelector(item.selector);
@@ -40,9 +23,7 @@ function initBookingValidation(config) {
             isValid = false;
           }
         });
-      }
-
-      // Validate radio groups
+      }
       if (config.radios) {
         config.radios.forEach(function (name) {
           var checked = document.querySelector('input[name="' + name + '"]:checked');
@@ -50,9 +31,7 @@ function initBookingValidation(config) {
             isValid = false;
           }
         });
-      }
-
-      // Validate custom dropdowns
+      }
       if (config.dropdowns) {
         config.dropdowns.forEach(function (selector) {
           var dropdown = document.querySelector(selector);
@@ -60,9 +39,7 @@ function initBookingValidation(config) {
             isValid = false;
           }
         });
-      }
-
-      // Toggle button state
+      }
       if (isLink) {
         if (isValid) {
           nextBtn.classList.remove('disabled');
@@ -72,9 +49,7 @@ function initBookingValidation(config) {
       } else {
         nextBtn.disabled = !isValid;
       }
-    }
-
-    // Listen on text/email/tel inputs
+    }
     if (config.inputs) {
       config.inputs.forEach(function (selector) {
         var input = document.querySelector(selector);
@@ -83,9 +58,7 @@ function initBookingValidation(config) {
           input.addEventListener('change', validateStep);
         }
       });
-    }
-
-    // Listen on number inputs
+    }
     if (config.numberInputs) {
       config.numberInputs.forEach(function (item) {
         var input = document.querySelector(item.selector);
@@ -93,9 +66,7 @@ function initBookingValidation(config) {
           input.addEventListener('input', validateStep);
         }
       });
-    }
-
-    // Listen on radio groups
+    }
     if (config.radios) {
       config.radios.forEach(function (name) {
         var radios = document.querySelectorAll('input[name="' + name + '"]');
@@ -103,9 +74,7 @@ function initBookingValidation(config) {
           radio.addEventListener('change', validateStep);
         });
       });
-    }
-
-    // Listen on custom dropdowns
+    }
     if (config.dropdowns) {
       config.dropdowns.forEach(function (selector) {
         var dropdown = document.querySelector(selector);
@@ -113,18 +82,14 @@ function initBookingValidation(config) {
           dropdown.addEventListener('dropdown-select', validateStep);
         }
       });
-    }
-
-    // Prevent navigation when link-type button is disabled
+    }
     if (isLink) {
       nextBtn.addEventListener('click', function (e) {
         if (nextBtn.classList.contains('disabled')) {
           e.preventDefault();
         }
       });
-    }
-
-    // Prevent form submission when disabled
+    }
     var form = document.querySelector('.booking-form');
     if (form) {
       form.addEventListener('submit', function (e) {
@@ -132,9 +97,7 @@ function initBookingValidation(config) {
           e.preventDefault();
         }
       });
-    }
-
-    // Run initial validation
+    }
     validateStep();
   });
 }

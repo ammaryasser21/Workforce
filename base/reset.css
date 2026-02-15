@@ -16,7 +16,7 @@ body {
 body {
   margin: 0;
   line-height: var(--y-line-normal);
-  background: linear-gradient(135deg, rgba(26, 77, 71, 0.05) 0%, rgba(255, 140, 66, 0.05) 100%);
+  background: linear-gradient(135deg, color-mix(in srgb, var(--y-color-primary) 5%, transparent) 0%, color-mix(in srgb, var(--y-color-secondary) 5%, transparent) 100%);
   color: var(--y-color-txt);
   font-family: var(--y-font-sans);
   font-size: var(--y-text-md);
@@ -110,9 +110,24 @@ section:first-child {
   section:first-child {
     margin-top: var(--y-space-50);
   }
-
   section {
     margin-bottom: var(--y-space-32);
+  }
+  .container {
+    padding-inline: var(--y-space-16);
+  }
+}
+
+@media (max-width: 480px) {
+  section:first-child {
+    margin-top: var(--y-space-40);
+    padding-top: var(--y-space-80);
+  }
+  section {
+    margin-bottom: var(--y-space-24);
+  }
+  .container {
+    padding-inline: var(--y-space-12);
   }
 }
 
@@ -131,8 +146,19 @@ section h2 {
 
 .white-card {
   padding: var(--y-space-16);
-  background: white;
+  background: var(--y-color-header-footer);
   border-radius: var(--y-radius-m);
   box-shadow: var(--y-color-shadow);
   overflow: hidden;
+}
+
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
 }

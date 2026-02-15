@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>احجز العمالة المنزلية | Yamama</title>
+  <title>Workforce</title>
   <link rel="manifest" href="../manifest.json" />
 
   <link rel="icon" href="../../assets/icon.png" />
@@ -34,7 +34,6 @@
   <main>
     <section class="book-section book-step1-section">
       <div class="container y-u-max-w-1200 y-u-mx-auto">
-        <!-- Header -->
         <div class="step-header">
           <h1 class="step-title">إتمام الحجز</h1>
           <p class="step-subtitle">أكمل البيانات التالية لتأكيد حجزك</p>
@@ -62,7 +61,6 @@
         </div>
 
         <div class="booking-layout">
-          <!-- Main Content (Service Selection) -->
           <div class="booking-main">
             <div class="service-selection-card">
               <div class="card-header">
@@ -70,7 +68,6 @@
               </div>
 
               <div class="service-types-grid">
-                <!-- Daily -->
                 <label class="service-type-option">
                   <input type="radio" name="service_type" value="daily">
                   <div class="service-content">
@@ -81,8 +78,6 @@
                     <div class="service-meta">الحد الأدنى: 1 يوم</div>
                   </div>
                 </label>
-
-                <!-- Hourly -->
                 <label class="service-type-option">
                   <input type="radio" name="service_type" value="hourly">
                   <div class="service-content">
@@ -92,8 +87,6 @@
                     <div class="service-meta">الحد الأدنى: 2 ساعات</div>
                   </div>
                 </label>
-
-                <!-- Monthly -->
                 <label class="service-type-option">
                   <input type="radio" name="service_type" value="monthly">
                   <div class="service-content">
@@ -103,8 +96,6 @@
                     <div class="service-meta">الحد الأدنى: 1 شهر</div>
                   </div>
                 </label>
-
-                <!-- Weekly (Selected) -->
                 <label class="service-type-option">
                   <input type="radio" name="service_type" value="weekly" checked>
                   <div class="service-content">
@@ -119,27 +110,26 @@
 
               <div class="form-group">
                 <label class="form-label" id="duration-label">عدد الأسابيع</label>
-                <input type="number" value="4" class="form-input" id="duration-input" min="1">
+                <input type="number" value="4" class="form-input" id="duration-input" name="duration" min="1" max="52"
+                  required>
               </div>
 
               <a href="../book-step2/index.html" class="btn main-button center fw">
                 التالي <i class="fa-solid fa-arrow-left"></i>
               </a>
-              
+
             </div>
           </div>
-
-          <!-- Sidebar (Summary) -->
           <aside class="booking-sidebar">
             <div class="summary-card">
               <h2 class="summary-title">ملخص الحجز</h2>
               <div class="worker-profile">
                 <div class="worker-header">
-                  <img src="../../assets/job.jpg" alt="Worker" class="worker-avatar">
+                  <img src="../../assets/job.jpg" alt="صورة العاملة - ملخص الحجز" class="worker-avatar">
                   <div class="worker-info-text">
                     <h3 class="worker-name">فاطمة الزهراء</h3>
                     <div class="worker-origin">
-                      <img src="../../assets/philippines-flag.png" alt="Philippines" class="flag-icon">
+                      <img src="../../assets/philippines-flag.png" alt="علم الفلبين" class="flag-icon">
                       <span>الفلبين</span>
                     </div>
                   </div>
@@ -149,7 +139,7 @@
                     <span class="rating-count">(127)</span>
                   </div>
                 </div>
-                
+
                 <div class="worker-tags">
                   <span class="tag">طبخ</span>
                   <span class="tag">تنظيف</span>
@@ -189,7 +179,8 @@
                 <li><i class="fa-solid fa-check"></i> تأمين شامل على الخدمة</li>
               </ul>
             </div>
-            <a href="../store/index.html" class="btn primary-button fw rounded"><i class="fa-solid fa-arrow-left"></i> العودة للوظائف</a>
+            <a href="../store/index.html" class="btn primary-button fw rounded"><i class="fa-solid fa-arrow-left"></i>
+              العودة للوظائف</a>
           </aside>
         </div>
       </div>

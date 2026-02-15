@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>تواصل معنا | Yamama</title>
+  <title>Workforce</title>
   <link rel="manifest" href="../manifest.json" />
 
   <link rel="icon" href="../../assets/icon.png" />
@@ -20,7 +20,6 @@
   <link rel="stylesheet" href="../../components/auth.css" />
   <link rel="stylesheet" href="../../components/buttons.css" />
   <link rel="stylesheet" href="../../components/contact-section.css" />
-  <link rel="stylesheet" href="./style.css" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -32,49 +31,50 @@
 <body>
   <y-navbar></y-navbar>
 
-  <main >
+  <main>
     <section class="container y-u-max-w-1200 contact-section y-u-py-40">
       <h1 class="u-font-bold  y-u-text-center y-u-max-w-600 y-u-mx-auto">تواصل معنا</h1>
       <p class="y-t-muted y-u-text-center y-u-m-b-24 y-u-text-m y-u-max-w-600 y-u-mx-auto">نحن هنا لمساعدتك في الحصول
         على أفضل تجربة رقمية .هل لديك استفسار أو ترغب فى التعاون ؟ لا تتردد فى مراسلتنا </p>
       <div class="contact-grid y-u-grid y-u-grid-2 y-u-gap-32">
-        
-                <!-- Form Panel (Left in RTL) -->
-                <div class="contact-form-panel">
-                  <div class="contact-form-card y-u-bg-white y-u-rounded-l y-u-p-32 y-u-m-b-24 white-card">
-                    <form id="contact-form" class="contact-form y-u-flex y-u-flex-col y-u-gap-24" novalidate>
-                      <div class="form-group">
-                        <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="name">الاسم الكامل</label>
-                        <input type="text" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" placeholder="أدخل اسمك الكامل" id="name" name="name">
-                      </div>
-        
-                      <div class="form-group">
-                        <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="email">البريد الإلكتروني</label>
-                        <input type="email" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" placeholder="your.email@example.com" id="email" name="email">
-                      </div>
-        
-                      <div class="form-group">
-                        <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="phone">رقم الهاتف</label>
-                        <input type="tel" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" placeholder="+966 5X XXX XXXX" id="phone" name="phone">
-                      </div>
-        
-                      <div class="form-group">
-                        <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="message">الرسالة</label>
-                        <textarea class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" rows="5" placeholder="اكتب رسالتك هنا..." id="message" name="message"></textarea>
-                      </div>
-        
-                      <div class="y-u-mt-16">
-                        <button type="submit" id="contact-btn" class="btn main-button y-u-w-full fw y-u-justify-center">
-                          إرسال الرسالة
-                          <i class="fa-regular fa-paper-plane"></i>
-                        </button>
-                      </div>
-                    </form>
-                  </div>
-                </div>
-        <!-- Info Panel (Right in RTL) -->
+        <div class="contact-form-panel">
+          <div class="contact-form-card y-u-bg-white y-u-rounded-l y-u-p-32 y-u-m-b-24 white-card">
+            <form id="contact-form" class="contact-form y-u-flex y-u-flex-col y-u-gap-24" novalidate>
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="name">الاسم الكامل</label>
+                <input type="text" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" placeholder="أدخل اسمك الكامل"
+                  id="name" name="name" required minlength="3" maxlength="100">
+              </div>
+
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="email">البريد الإلكتروني</label>
+                <input type="email" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input"
+                  placeholder="your.email@example.com" id="email" name="email" required>
+              </div>
+
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="phone">رقم الهاتف</label>
+                <input type="tel" class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" placeholder="+966 5X XXX XXXX"
+                  id="phone" name="phone" required pattern="^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$"
+                  maxlength="15">
+              </div>
+
+              <div class="form-group">
+                <label class="y-u-block y-u-m-b-8 y-u-font-bold y-t-dark" for="message">الرسالة</label>
+                <textarea class="y-u-w-full y-u-p-16 y-u-rounded-s form-input" rows="5" placeholder="اكتب رسالتك هنا..."
+                  id="message" name="message" required minlength="10" maxlength="2000"></textarea>
+              </div>
+
+              <div class="y-u-mt-16">
+                <button type="submit" id="contact-btn" class="btn main-button y-u-w-full fw y-u-justify-center">
+                  إرسال الرسالة
+                  <i class="fa-regular fa-paper-plane"></i>
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
         <div class="contact-info-panel">
-          <!-- Dark Green Contact Info Card -->
           <div class="contact-info-card-dark y-u-rounded-l y-u-p-32">
             <h2 class="y-u-text-xl y-u-font-bold y-u-m-b-32 y-u-text-white">معلومات الاتصال</h2>
 
@@ -108,16 +108,14 @@
               </div>
             </div>
           </div>
-
-          <!-- Working Hours Card -->
           <div class="working-hours-card y-u-rounded-l y-u-p-32 white-card">
             <h3 class="y-u-text-l y-u-font-bold y-u-m-b-24">ساعات العمل</h3>
-            
+
             <div class="hours-row y-u-flex y-u-justify-between y-u-m-b-16 y-u-pb-16 y-u-border-b">
               <span class="y-t-muted">السبت - الخميس</span>
               <span class="y-u-font-bold" dir="ltr">8:00 ص - 6:00 م</span>
             </div>
-            
+
             <div class="hours-row y-u-flex y-u-justify-between">
               <span class="y-t-muted">الجمعة</span>
               <span class="y-u-font-bold">مغلق</span>

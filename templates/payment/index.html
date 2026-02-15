@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إتمام الشراء | Yamama</title>
+  <title>Workforce</title>
   <link rel="manifest" href="../manifest.json" />
   <link rel="icon" href="../../assets/icon.png" />
 
@@ -36,33 +36,33 @@
 
       <div class="payment-grid">
         <div class="payment-forms">
-          <!-- Customer Info Form -->
           <div class="border-card y-u-m-b-24">
             <h3 class="card-title y-u-m-b-24">بيانات العميل</h3>
             <form id="payment-customer-form" novalidate>
               <div class="form-group">
                 <label class="form-label" for="cust-name">الاسم كامل*</label>
-                <input type="text" class="form-input" placeholder="أدخل اسمك الكامل" name="cust-name" id="cust-name">
+                <input type="text" class="form-input" placeholder="أدخل اسمك الكامل" name="cust-name" id="cust-name"
+                  required minlength="3" maxlength="100" autocomplete="name">
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="cust-email">البريد الإلكتروني*</label>
                 <input type="email" class="form-input" placeholder="Example@gmail.com" name="cust-email" id="cust-email"
-                  oninput="this.value = this.value.replace(/[^a-zA-Z0-9@._+-]/g, '')">
+                  required autocomplete="email" oninput="this.value = this.value.replace(/[^a-zA-Z0-9@._+-]/g, '')">
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="cust-phone">رقم الجوال*</label>
-                <input type="tel" class="form-input" placeholder="05xxxxxxxx" name="cust-phone" id="cust-phone"
-                  maxlength="14"
+                <input type="tel" class="form-input" placeholder="05xxxxxxxx" name="cust-phone" id="cust-phone" required
+                  pattern="^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$" maxlength="14" autocomplete="tel"
                   oninput="this.value = this.value.replace(/[^0-9+]/g, ''); if(this.value.startsWith('009665')) this.maxLength = 14; else if(this.value.startsWith('+9665')) this.maxLength = 13; else if(this.value.startsWith('9665')) this.maxLength = 12; else if(this.value.startsWith('05')) this.maxLength = 10; else this.maxLength = 14;">
               </div>
 
               <div class="form-group">
                 <label class="form-label" for="cust-password">كلمة المرور*</label>
                 <div class="y-u-relative">
-                  <input type="password" class="form-input" id="cust-password" placeholder="أدخل كلمة المرور"
-                    name="cust-password">
+                  <input type="password" class="form-input" id="cust-password" placeholder="أدخل كلمة المرور" required
+                    minlength="6" maxlength="128" autocomplete="new-password" name="cust-password">
                   <i class="fa-regular fa-eye y-u-absolute password-icon password-toggle"
                     data-target="cust-password"></i>
                 </div>
@@ -72,6 +72,7 @@
                 <label class="form-label" for="cust-confirm-password">تأكيد كلمة المرور*</label>
                 <div class="y-u-relative">
                   <input type="password" class="form-input" id="cust-confirm-password" name="cust-confirm-password"
+                    required minlength="6" maxlength="128" autocomplete="new-password"
                     placeholder="أعد إدخال كلمة المرور">
                   <i class="fa-regular fa-eye y-u-absolute password-icon password-toggle"
                     data-target="cust-confirm-password"></i>
@@ -79,8 +80,6 @@
               </div>
             </form>
           </div>
-
-          <!-- Payment Methods -->
           <div class="border-card">
             <h3 class="card-title y-u-m-b-24">طريقة الدفع</h3>
 
@@ -89,8 +88,10 @@
                 <div class="check-badge"><i class="fa-solid fa-check"></i></div>
                 <span class="y-u-font-bold y-u-m-b-4">بطاقة الائتمان</span>
                 <div class="card-icons">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg" alt="Mastercard">
-                  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg" alt="Visa">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/2/2a/Mastercard-logo.svg"
+                    alt="شعار ماستركارد - طريقة دفع">
+                  <img src="https://upload.wikimedia.org/wikipedia/commons/5/5e/Visa_Inc._logo.svg"
+                    alt="شعار فيزا - طريقة دفع">
                 </div>
               </div>
 
@@ -98,8 +99,6 @@
                 <span class="stc-logo" style="color: #4F008C; font-weight: bold; font-size: 20px;">stc pay</span>
               </div>
             </div>
-
-            <!-- Credit Card Form -->
             <form class="card-details-form" id="credit-card-form" novalidate>
               <h4 class="y-u-font-bold y-u-text-s y-u-m-b-16">بيانات البطاقة</h4>
               <div class="form-group">
@@ -126,8 +125,6 @@
                 </div>
               </div>
             </form>
-
-            <!-- STC Pay Form -->
             <form class="card-details-form" id="stc-pay-form" style="display: none;" novalidate>
               <h4 class="y-u-font-bold y-u-text-s y-u-m-b-16" style="color: #4F008C;">دفع عبر STC Pay</h4>
               <div class="form-group">
@@ -140,9 +137,6 @@
             </form>
           </div>
         </div>
-
-        <!-- Summary -->
-
         <div class="order-summary">
           <div class="border-card summary-card y-u-p-0">
             <div class="summary-header">

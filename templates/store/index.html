@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الوظائف | Yamama</title>
+  <title>Workforce</title>
   <link rel="manifest" href="../manifest.json" />
 
   <link rel="icon" href="../../assets/icon.png" />
@@ -30,8 +30,6 @@
   <y-navbar></y-navbar>
 
   <main class="special-bg">
-
-    <!-- Hero Section -->
     <section class="store-hero-section">
       <div class="container y-u-max-w-1200">
         <div class="y-u-text-center y-u-mb-40">
@@ -41,8 +39,6 @@
             خدماتنا شاملة، عمال جاهزين، ومحترفين في خدمتك. حجز حر بالساعة أو شهريا، مع ضمان الجودة
           </p>
         </div>
-
-        <!-- Stats Section -->
         <div class="stats-container y-u-mb-56">
           <div class="stat-box stat-card y-u-text-center">
             <div class="stat-number y-u-text-3xl y-u-font-bold y-u-color-secondary y-u-mb-8">4.8</div>
@@ -59,174 +55,163 @@
         </div>
       </div>
     </section>
-
-    <!-- Jobs & Filters Section -->
     <section class="jobs-section y-u-py-40">
+      <button type="button" class="filter-float-btn" id="filter-float-btn" aria-label="تصفية">
+        <i class="fa-solid fa-sliders"></i>
+        تصفية
+      </button>
+      <div class="filter-drawer-backdrop" id="filter-drawer-backdrop" aria-hidden="true"></div>
       <div class="container y-u-max-w-1200">
         <div class="jobs-layout">
-                   <!-- Sidebar Filters -->
-                   <aside class="filters-sidebar">
-                    <div class="filters-header">
-                      <h2 class="filters-title"><i class="fa-solid fa-sliders y-u-color-secondary"></i> البحث والتصفية</h2>
-                      <button class="clear-filters-btn"><i class="fa-solid fa-xmark"></i> مسح الفلاتر</button>
-                    </div>
-
-                    <!-- Search Filter -->
-                    <div class="filter-group">
-                      <h3 class="filter-title">بحث</h3>
-                      <div class="search-input-wrapper">
-                        <input type="text" class="search-filter-input" placeholder="ابحث عن اسم أو مهارة..." />
-                        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-                      </div>
-                    </div>
-        
-                    <!-- Nationality Filter -->
-                    <div class="filter-group">
-                      <h3 class="filter-title">الجنسية</h3>
-                      <div class="filter-options nationality-list">
-                        <label class="filter-option list-item">
-                          <span class="option-text">الفلبين</span>
-                          <input type="checkbox" name="nationality" value="philippines" checked />
-                          <span class="checkbox-visual"></span>
-                        </label>
-                        <label class="filter-option list-item">
-                          <span class="option-text">اندونيسيا</span>
-                          <input type="checkbox" name="nationality" value="indonesia" />
-                          <span class="checkbox-visual"></span>
-                        </label>
-                        <label class="filter-option list-item">
-                          <span class="option-text">المغرب</span>
-                          <input type="checkbox" name="nationality" value="morocco" />
-                          <span class="checkbox-visual"></span>
-                        </label>
-                        <label class="filter-option list-item">
-                          <span class="option-text">الهند</span>
-                          <input type="checkbox" name="nationality" value="india" />
-                          <span class="checkbox-visual"></span>
-                        </label>
-                        <label class="filter-option list-item">
-                          <span class="option-text">بنجلاديش</span>
-                          <input type="checkbox" name="nationality" value="bangladesh" />
-                          <span class="checkbox-visual"></span>
-                        </label>
-                        <label class="filter-option list-item">
-                          <span class="option-text">ماليزيا</span>
-                          <input type="checkbox" name="nationality" value="malaysia" />
-                          <span class="checkbox-visual"></span>
-                        </label>
-                      </div>
-                    </div>
-        
-                    <!-- Gender Filter -->
-                    <div class="filter-group">
-                      <h3 class="filter-title">المهارات</h3>
-                      <div class="filter-options">
-                        <label class="filter-option pill-style">
-                          <input type="checkbox" />
-                          <span class="option-text">طبخ</span>
-                        </label>
-                        <label class="filter-option pill-style">
-                          <input type="checkbox" />
-                          <span class="option-text">تنظيف</span>
-                        </label>
-                        <label class="filter-option pill-style">
-                          <input type="checkbox" />
-                          <span class="option-text">غسيل</span>
-                        </label>
-                        <label class="filter-option pill-style">
-                          <input type="checkbox" />
-                          <span class="option-text">كوي</span>
-                        </label>
-                        <label class="filter-option pill-style">
-                          <input type="checkbox" />
-                          <span class="option-text">رعاية أطفال</span>
-                        </label>
-                        <label class="filter-option pill-style">
-                          <input type="checkbox" />
-                          <span class="option-text">رعاية كبار السن</span>
-                        </label>
-                        <label class="filter-option pill-style">
-                          <input type="checkbox" />
-                          <span class="option-text">تنسيق حدائق</span>
-                        </label>
-                      </div>
-                    </div>
-        
-
-                    <!-- Categories Filter -->
-                    <div class="filter-group">
-                      <h3 class="filter-title">الفئات</h3>
-                      <div class="filter-options">
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" checked />
-                          <span class="option-text">خادمات</span>
-                        </label>
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" />
-                          <span class="option-text">سائقين</span>
-                        </label>
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" />
-                          <span class="option-text">رعاية أطفال</span>
-                        </label>
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" />
-                          <span class="option-text">رعاية كبار السن</span>
-                        </label>
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" />
-                          <span class="option-text">عمال حدائق</span>
-                        </label>
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" />
-                          <span class="option-text">طباخين</span>
-                        </label>
-                      </div>
-                    </div>
-
-                    <!-- Language Filter -->
-                    <div class="filter-group">
-                      <h3 class="filter-title">اللغة</h3>
-                      <div class="filter-options">
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" />
-                          <span class="option-text">عربي</span>
-                        </label>
-                        <label class="filter-option pill-green">
-                          <input type="checkbox" />
-                          <span class="option-text">إنجليزى</span>
-                        </label>
-                      </div>
-                    </div>
-
-                    <!-- Rating Filter -->
-                    <div class="filter-group">
-                      <h3 class="filter-title">التقييم الأدنى</h3>
-                      <div class="rating-list">
-                        <label class="rating-list-item">
-                          <span class="radio-visual"></span>
-                          <span class="rating-text"><i class="fa-solid fa-star"></i> 5 نجوم</span>
-                          <input type="radio" name="rating" value="5" />
-                        </label>
-                        <label class="rating-list-item active">
-                          <span class="radio-visual"></span>
-                          <span class="rating-text"><i class="fa-solid fa-star"></i> +4 نجوم</span>
-                          <input type="radio" name="rating" value="4" checked />
-                        </label>
-                        <label class="rating-list-item">
-                          <span class="radio-visual"></span>
-                          <span class="rating-text"><i class="fa-solid fa-star"></i> +3 نجوم</span>
-                          <input type="radio" name="rating" value="3" />
-                        </label>
-                        <label class="rating-list-item">
-                          <span class="radio-visual"></span>
-                          <span class="rating-text">الكل</span>
-                          <input type="radio" name="rating" value="all" />
-                        </label>
-                      </div>
-                    </div>
-                  </aside>
-          <!-- Main Content - Job Cards -->
+          <aside class="filters-sidebar" id="filters-sidebar">
+            <div class="filters-header">
+              <h2 class="filters-title"><i class="fa-solid fa-sliders y-u-color-secondary"></i> البحث والتصفية</h2>
+              <button type="button" class="filter-drawer-close" id="filter-drawer-close" aria-label="إغلاق التصفية"><i class="fa-solid fa-xmark"></i></button>
+              <button class="clear-filters-btn"><i class="fa-solid fa-xmark"></i> مسح الفلاتر</button>
+            </div>
+            <div class="filter-group">
+              <h3 class="filter-title">بحث</h3>
+              <div class="search-input-wrapper">
+                <input type="text" class="search-filter-input" placeholder="ابحث عن اسم أو مهارة..." />
+                <i class="fa-solid fa-magnifying-glass search-icon"></i>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3 class="filter-title">الجنسية</h3>
+              <div class="filter-options nationality-list">
+                <label class="filter-option list-item">
+                  <span class="option-text">الفلبين</span>
+                  <input type="checkbox" name="nationality" value="philippines" checked />
+                  <span class="checkbox-visual"></span>
+                </label>
+                <label class="filter-option list-item">
+                  <span class="option-text">اندونيسيا</span>
+                  <input type="checkbox" name="nationality" value="indonesia" />
+                  <span class="checkbox-visual"></span>
+                </label>
+                <label class="filter-option list-item">
+                  <span class="option-text">المغرب</span>
+                  <input type="checkbox" name="nationality" value="morocco" />
+                  <span class="checkbox-visual"></span>
+                </label>
+                <label class="filter-option list-item">
+                  <span class="option-text">الهند</span>
+                  <input type="checkbox" name="nationality" value="india" />
+                  <span class="checkbox-visual"></span>
+                </label>
+                <label class="filter-option list-item">
+                  <span class="option-text">بنجلاديش</span>
+                  <input type="checkbox" name="nationality" value="bangladesh" />
+                  <span class="checkbox-visual"></span>
+                </label>
+                <label class="filter-option list-item">
+                  <span class="option-text">ماليزيا</span>
+                  <input type="checkbox" name="nationality" value="malaysia" />
+                  <span class="checkbox-visual"></span>
+                </label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3 class="filter-title">المهارات</h3>
+              <div class="filter-options">
+                <label class="filter-option pill-style">
+                  <input type="checkbox" />
+                  <span class="option-text">طبخ</span>
+                </label>
+                <label class="filter-option pill-style">
+                  <input type="checkbox" />
+                  <span class="option-text">تنظيف</span>
+                </label>
+                <label class="filter-option pill-style">
+                  <input type="checkbox" />
+                  <span class="option-text">غسيل</span>
+                </label>
+                <label class="filter-option pill-style">
+                  <input type="checkbox" />
+                  <span class="option-text">كوي</span>
+                </label>
+                <label class="filter-option pill-style">
+                  <input type="checkbox" />
+                  <span class="option-text">رعاية أطفال</span>
+                </label>
+                <label class="filter-option pill-style">
+                  <input type="checkbox" />
+                  <span class="option-text">رعاية كبار السن</span>
+                </label>
+                <label class="filter-option pill-style">
+                  <input type="checkbox" />
+                  <span class="option-text">تنسيق حدائق</span>
+                </label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3 class="filter-title">الفئات</h3>
+              <div class="filter-options">
+                <label class="filter-option pill-green">
+                  <input type="checkbox" checked />
+                  <span class="option-text">خادمات</span>
+                </label>
+                <label class="filter-option pill-green">
+                  <input type="checkbox" />
+                  <span class="option-text">سائقين</span>
+                </label>
+                <label class="filter-option pill-green">
+                  <input type="checkbox" />
+                  <span class="option-text">رعاية أطفال</span>
+                </label>
+                <label class="filter-option pill-green">
+                  <input type="checkbox" />
+                  <span class="option-text">رعاية كبار السن</span>
+                </label>
+                <label class="filter-option pill-green">
+                  <input type="checkbox" />
+                  <span class="option-text">عمال حدائق</span>
+                </label>
+                <label class="filter-option pill-green">
+                  <input type="checkbox" />
+                  <span class="option-text">طباخين</span>
+                </label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3 class="filter-title">اللغة</h3>
+              <div class="filter-options">
+                <label class="filter-option pill-green">
+                  <input type="checkbox" />
+                  <span class="option-text">عربي</span>
+                </label>
+                <label class="filter-option pill-green">
+                  <input type="checkbox" />
+                  <span class="option-text">إنجليزى</span>
+                </label>
+              </div>
+            </div>
+            <div class="filter-group">
+              <h3 class="filter-title">التقييم الأدنى</h3>
+              <div class="rating-list">
+                <label class="rating-list-item">
+                  <span class="radio-visual"></span>
+                  <span class="rating-text"><i class="fa-solid fa-star"></i> 5 نجوم</span>
+                  <input type="radio" name="rating" value="5" />
+                </label>
+                <label class="rating-list-item active">
+                  <span class="radio-visual"></span>
+                  <span class="rating-text"><i class="fa-solid fa-star"></i> +4 نجوم</span>
+                  <input type="radio" name="rating" value="4" checked />
+                </label>
+                <label class="rating-list-item">
+                  <span class="radio-visual"></span>
+                  <span class="rating-text"><i class="fa-solid fa-star"></i> +3 نجوم</span>
+                  <input type="radio" name="rating" value="3" />
+                </label>
+                <label class="rating-list-item">
+                  <span class="radio-visual"></span>
+                  <span class="rating-text">الكل</span>
+                  <input type="radio" name="rating" value="all" />
+                </label>
+              </div>
+            </div>
+          </aside>
           <div class="jobs-content">
 
 
@@ -237,7 +222,7 @@
                   <img src="../../assets/morocco-flag.png" alt="المغرب" class="country-flag" />
                   <span class="country-name">المغرب</span>
                 </div>
-                
+
               </div>
               <img src="../../assets/job.jpg" alt="فاطمة الزهراء" class="worker-image" />
               <div class="job-card-body">
@@ -250,7 +235,7 @@
                     <i class="fas fa-star"></i>
                   </div>
                   <span class="reviews-count">(127 تقييم)</span>
-                  
+
                 </div>
 
                 <div class="worker-details">
@@ -287,10 +272,10 @@
                     <div class="price-label">السعر / الساعة</div>
                     <div class="price-value-hourly">35 ر.س</div>
                   </div>
-                  
+
                 </div>
 
-                <button class="btn main-button center fw rounded">احجز الآن</button>
+                <a href="../book-step1/index.html" class="btn main-button center fw rounded">احجز الآن</a>
               </div>
             </div>
             <div class="job-card">
@@ -300,7 +285,7 @@
                   <img src="../../assets/morocco-flag.png" alt="المغرب" class="country-flag" />
                   <span class="country-name">المغرب</span>
                 </div>
-                
+
               </div>
               <img src="../../assets/job.jpg" alt="فاطمة الزهراء" class="worker-image" />
               <div class="job-card-body">
@@ -313,7 +298,7 @@
                     <i class="fas fa-star"></i>
                   </div>
                   <span class="reviews-count">(127 تقييم)</span>
-                  
+
                 </div>
 
                 <div class="worker-details">
@@ -350,10 +335,10 @@
                     <div class="price-label">السعر / الساعة</div>
                     <div class="price-value-hourly">35 ر.س</div>
                   </div>
-                  
+
                 </div>
 
-                <button class="btn main-button center fw rounded">احجز الآن</button>
+                <a href="../book-step1/index.html" class="btn main-button center fw rounded">احجز الآن</a>
               </div>
             </div>
             <div class="job-card">
@@ -363,7 +348,7 @@
                   <img src="../../assets/morocco-flag.png" alt="المغرب" class="country-flag" />
                   <span class="country-name">المغرب</span>
                 </div>
-                
+
               </div>
               <img src="../../assets/job.jpg" alt="فاطمة الزهراء" class="worker-image" />
               <div class="job-card-body">
@@ -376,7 +361,7 @@
                     <i class="fas fa-star"></i>
                   </div>
                   <span class="reviews-count">(127 تقييم)</span>
-                  
+
                 </div>
 
                 <div class="worker-details">
@@ -413,10 +398,10 @@
                     <div class="price-label">السعر / الساعة</div>
                     <div class="price-value-hourly">35 ر.س</div>
                   </div>
-                  
+
                 </div>
 
-                <button class="btn main-button center fw rounded">احجز الآن</button>
+                <a href="../book-step1/index.html" class="btn main-button center fw rounded">احجز الآن</a>
               </div>
             </div>
             <div class="job-card">
@@ -426,7 +411,7 @@
                   <img src="../../assets/morocco-flag.png" alt="المغرب" class="country-flag" />
                   <span class="country-name">المغرب</span>
                 </div>
-                
+
               </div>
               <img src="../../assets/job.jpg" alt="فاطمة الزهراء" class="worker-image" />
               <div class="job-card-body">
@@ -439,7 +424,7 @@
                     <i class="fas fa-star"></i>
                   </div>
                   <span class="reviews-count">(127 تقييم)</span>
-                  
+
                 </div>
 
                 <div class="worker-details">
@@ -476,10 +461,10 @@
                     <div class="price-label">السعر / الساعة</div>
                     <div class="price-value-hourly">35 ر.س</div>
                   </div>
-                  
+
                 </div>
 
-                <button class="btn main-button center fw rounded">احجز الآن</button>
+                <a href="../book-step1/index.html" class="btn main-button center fw rounded">احجز الآن</a>
               </div>
             </div>
             <div class="job-card">
@@ -489,7 +474,7 @@
                   <img src="../../assets/morocco-flag.png" alt="المغرب" class="country-flag" />
                   <span class="country-name">المغرب</span>
                 </div>
-                
+
               </div>
               <img src="../../assets/job.jpg" alt="فاطمة الزهراء" class="worker-image" />
               <div class="job-card-body">
@@ -502,7 +487,7 @@
                     <i class="fas fa-star"></i>
                   </div>
                   <span class="reviews-count">(127 تقييم)</span>
-                  
+
                 </div>
 
                 <div class="worker-details">
@@ -539,10 +524,10 @@
                     <div class="price-label">السعر / الساعة</div>
                     <div class="price-value-hourly">35 ر.س</div>
                   </div>
-                  
+
                 </div>
 
-                <button class="btn main-button center fw rounded">احجز الآن</button>
+                <a href="../book-step1/index.html" class="btn main-button center fw rounded">احجز الآن</a>
               </div>
             </div>
             <div class="job-card">
@@ -552,7 +537,7 @@
                   <img src="../../assets/morocco-flag.png" alt="المغرب" class="country-flag" />
                   <span class="country-name">المغرب</span>
                 </div>
-                
+
               </div>
               <img src="../../assets/job.jpg" alt="فاطمة الزهراء" class="worker-image" />
               <div class="job-card-body">
@@ -565,7 +550,7 @@
                     <i class="fas fa-star"></i>
                   </div>
                   <span class="reviews-count">(127 تقييم)</span>
-                  
+
                 </div>
 
                 <div class="worker-details">
@@ -602,19 +587,19 @@
                     <div class="price-label">السعر / الساعة</div>
                     <div class="price-value-hourly">35 ر.س</div>
                   </div>
-                  
+
                 </div>
 
-                <button class="btn main-button center fw rounded">احجز الآن</button>
+                <a href="../book-step1/index.html" class="btn main-button center fw rounded">احجز الآن</a>
               </div>
             </div>
 
-            
-                        </div>
+
           </div>
-
- 
         </div>
+
+
+      </div>
       </div>
     </section>
 
@@ -627,6 +612,30 @@
   <script src="../../js/y-app-init.js"></script>
   <script>
     document.addEventListener('DOMContentLoaded', function () {
+      const filterFloatBtn = document.getElementById('filter-float-btn');
+      const filterBackdrop = document.getElementById('filter-drawer-backdrop');
+      const filterCloseBtn = document.getElementById('filter-drawer-close');
+
+      function openFilterDrawer() {
+        document.body.classList.add('filter-drawer-open');
+        if (filterBackdrop) filterBackdrop.setAttribute('aria-hidden', 'false');
+      }
+
+      function closeFilterDrawer() {
+        document.body.classList.remove('filter-drawer-open');
+        if (filterBackdrop) filterBackdrop.setAttribute('aria-hidden', 'true');
+      }
+
+      if (filterFloatBtn) {
+        filterFloatBtn.addEventListener('click', openFilterDrawer);
+      }
+      if (filterBackdrop) {
+        filterBackdrop.addEventListener('click', closeFilterDrawer);
+      }
+      if (filterCloseBtn) {
+        filterCloseBtn.addEventListener('click', closeFilterDrawer);
+      }
+
       const sidebar = document.querySelector('.filters-sidebar');
       const clearBtn = sidebar.querySelector('.clear-filters-btn');
       const searchInput = sidebar.querySelector('.search-filter-input');

@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>احجز العمالة المنزلية | Yamama</title>
+  <title>Workforce</title>
   <link rel="manifest" href="../manifest.json" />
 
   <link rel="icon" href="../../assets/icon.png" />
@@ -21,8 +21,6 @@
   <link rel="stylesheet" href="../../components/filters.css" />
   <link rel="stylesheet" href="../../components/booking.css" />
 
-  <link rel="stylesheet" href="./style.css" />
-
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;500;700&display=swap" rel="stylesheet" />
@@ -35,7 +33,6 @@
   <main>
     <section class="book-section book-step1-section">
       <div class="container y-u-max-w-1200 y-u-mx-auto">
-        <!-- Header -->
         <div class="step-header">
           <h1 class="step-title">إتمام الحجز</h1>
           <p class="step-subtitle">أكمل البيانات التالية لتأكيد حجزك</p>
@@ -63,83 +60,79 @@
         </div>
 
         <div class="booking-layout">
-          <!-- Main Content (Service Selection) -->
           <div class="booking-main">
             <div class="service-selection-card">
               <div class="card-header">
                 <h2 class="card-title"><i class="fa-solid fa-user"></i> معلومات العميل</h2>
               </div>
 
-              <form class="booking-form" action="../book-step4/index.html">
-                <!-- Date Input -->
+              <form id="booking-step3-form" class="booking-form" action="../book-step4/index.html" novalidate>
                 <div class="form-group">
-                  <label class="form-label" for="name"><i class="fa-solid fa-user"></i>  الاسم الكامل</label>
-                  <input type="text" id="name" class="form-input" placeholder="أدخل اسمك الكامل">
+                  <label class="form-label" for="name"><i class="fa-solid fa-user"></i> الاسم الكامل</label>
+                  <input type="text" id="name" name="name" class="form-input" placeholder="أدخل اسمك الكامل" required
+                    minlength="3" maxlength="100">
                 </div>
-<div class="form-group">
+                <div class="form-group">
                   <label class="form-label" for="phone"><i class="fa-solid fa-phone"></i> رقم الجوال</label>
-                  <input type="tel" id="phone" class="form-input" placeholder="05xxxxxxxx">
+                  <input type="tel" id="phone" name="phone" class="form-input" placeholder="05xxxxxxxx" required
+                    pattern="^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$" maxlength="15">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="email"><i class="fa-solid fa-envelope"></i> البريد الإلكتروني</label>
-                  <input type="email" id="email" class="form-input" placeholder="example@gmail.com">
+                  <input type="email" id="email" name="email" class="form-input" placeholder="example@gmail.com"
+                    required>
                 </div>
 
                 <div class="form-group">
                   <label class="form-label" for="city"><i class="fa-solid fa-location-dot"></i> المدينة</label>
                   <div class="custom-dropdown w-full">
                     <div class="dropdown-trigger btn-white">
-                        <span class="dropdown-current"> اختر المدينة</span>
-                        <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
+                      <span class="dropdown-current"> اختر المدينة</span>
+                      <i class="fa-solid fa-chevron-down dropdown-arrow"></i>
                     </div>
                     <ul class="dropdown-options">
-                        <li> الرياض</li>
-                        <li> جدة</li>
-                        <li> الخبر</li>
-                        <li> الجبيل</li>
-                        <li> الأحساء</li>
-                        <li> الدمام</li>
-                        <li> الخرج</li>
-                        <li> الجازان</li>
+                      <li> الرياض</li>
+                      <li> جدة</li>
+                      <li> الخبر</li>
+                      <li> الجبيل</li>
+                      <li> الأحساء</li>
+                      <li> الدمام</li>
+                      <li> الخرج</li>
+                      <li> الجازان</li>
 
                     </ul>
-                </div>
+                  </div>
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="phone"><i class="fa-solid fa-house"></i> الحي</label>
-                  <input type="text" id="neighborhood" class="form-input" placeholder="الحي">
+                  <input type="text" id="neighborhood" name="neighborhood" class="form-input" placeholder="الحي">
                 </div>
                 <div class="form-group">
                   <label class="form-label" for="notes">العنوان التفصيلي (اختياري)</label>
-                  <textarea id="notes" class="form-input textarea-input" placeholder="رقم المبنى، اسم الشارع، معالم قريبة..." rows="4"></textarea>
+                  <textarea id="notes" name="notes" class="form-input textarea-input"
+                    placeholder="رقم المبنى، اسم الشارع، معالم قريبة..." rows="4"></textarea>
                 </div>
-
-                
-
-                <!-- Actions -->
                 <div class="form-actions">
-                    <a href="../book-step2/index.html" class="btn prev-step-btn">
-                         السابق
-                    </a>
-                    <button type="submit" class="btn next-step-btn" disabled>
-                        التالي <i class="fa-solid fa-arrow-left"></i>
-                    </button>
+                  <a href="../book-step2/index.html" class="btn prev-step-btn">
+                    السابق
+                  </a>
+                  <button type="submit" class="btn next-step-btn" disabled>
+                    التالي <i class="fa-solid fa-arrow-left"></i>
+                  </button>
                 </div>
               </form>
             </div>
           </div>
-
-          <!-- Sidebar (Summary) -->
           <aside class="booking-sidebar">
             <div class="summary-card">
               <h2 class="summary-title">ملخص الحجز</h2>
               <div class="worker-profile">
                 <div class="worker-header">
-                  <img src="../../assets/job.jpg" alt="Worker" class="worker-avatar">
+                  <img src="../../assets/job.jpg" alt="صورة العاملة - ملخص الحجز" class="worker-avatar">
                   <div class="worker-info-text">
                     <h3 class="worker-name">فاطمة الزهراء</h3>
                     <div class="worker-origin">
-                      <img src="../../assets/philippines-flag.png" alt="Philippines" class="flag-icon">
+                      <img src="../../assets/philippines-flag.png" alt="علم الفلبين" class="flag-icon">
                       <span>الفلبين</span>
                     </div>
                   </div>
@@ -149,7 +142,7 @@
                     <span class="rating-count">(127)</span>
                   </div>
                 </div>
-                
+
                 <div class="worker-tags">
                   <span class="tag">طبخ</span>
                   <span class="tag">تنظيف</span>
@@ -189,7 +182,8 @@
                 <li><i class="fa-solid fa-check"></i> تأمين شامل على الخدمة</li>
               </ul>
             </div>
-            <a href="../store/index.html" class="btn primary-button fw rounded"><i class="fa-solid fa-arrow-left"></i> العودة للوظائف</a>
+            <a href="../store/index.html" class="btn primary-button fw rounded"><i class="fa-solid fa-arrow-left"></i>
+              العودة للوظائف</a>
           </aside>
         </div>
       </div>
@@ -198,6 +192,8 @@
 
   <y-footer></y-footer>
 
+  <script src="https://unpkg.com/just-validate@4.3.0/dist/just-validate.production.min.js"></script>
+  <script src="../../js/form-validation.js"></script>
   <script src="../../js/y-app-init.js"></script>
   <script src="../../js/book-step1.js"></script>
   <script src="../../js/dropdown.js"></script>

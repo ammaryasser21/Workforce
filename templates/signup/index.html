@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>إنشاء حساب | Yamama</title>
+  <title>Workforce</title>
   <link rel="manifest" href="../manifest.json" />
 
   <link rel="icon" href="../../assets/icon.png" />
@@ -35,18 +35,41 @@
     <section class="auth-section">
       <div class="container y-u-max-w-1200 right-left">
         <div class="auth-image">
-          <img src="../../assets/auth.png" alt="Auth Image">
+          <img src="../../assets/auth.png" alt="توضيح إنشاء حساب - منصة Workforce">
         </div>
         <div class="right">
-          <form action="" id="signup-form" novalidate>
+          <form action="" id="signup-form" class="auth-form" novalidate>
             <h2>حساب جديد</h2>
 
             <div class="form-group">
               <label for="email">البريد الإلكتروني <span class="required">*</span></label>
-              <input type="email" id="email" name="email" placeholder="Example@gmail.com">
+              <input type="email" id="email" name="email" placeholder="your.email@example.com" required
+                autocomplete="email">
             </div>
 
-           
+            <div class="form-group">
+              <label for="phone">رقم الجوال <span class="required">*</span></label>
+              <input type="tel" id="phone" name="phone" placeholder="05 XXXX XXXX" required
+                pattern="^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$" maxlength="14" autocomplete="tel">
+            </div>
+
+            <div class="form-group password-group">
+              <label for="password">كلمة المرور <span class="required">*</span></label>
+              <div class="password-input-wrapper">
+                <i class="fa-regular fa-eye password-toggle" data-target="password"></i>
+                <input type="password" id="password" name="password" placeholder="أدخل كلمة المرور" required
+                  minlength="6" maxlength="128" autocomplete="new-password">
+              </div>
+            </div>
+
+            <div class="form-group password-group">
+              <label for="confirm_password">إعادة كلمة المرور <span class="required">*</span></label>
+              <div class="password-input-wrapper">
+                <i class="fa-regular fa-eye password-toggle" data-target="confirm_password"></i>
+                <input type="password" id="confirm_password" name="confirm_password" placeholder="أعد إدخال كلمة المرور"
+                  required minlength="6" maxlength="128" autocomplete="new-password">
+              </div>
+            </div>
 
             <button type="submit" class="btn main-button fw">إنشاء حساب</button>
             <p class="new-account">لديك حساب بالفعل؟ <a href="../login/index.html">تسجيل الدخول</a></p>

@@ -34,7 +34,6 @@
     margin-bottom: var(--y-space-24);
 }
 
-
 .title {
     font-size: var(--font-xl);
     font-weight: var(--y-text-bold);
@@ -54,7 +53,6 @@
     color: var(--y-color-txt);
     margin-bottom: var(--y-space-32);
 }
-
 
 .actions-wrapper {
     display: flex;
@@ -78,7 +76,6 @@
     border-color: var(--y-color-txt);
     background: var(--y-color-bg);
 }
-
 
 @media (max-width: 992px) {
     .thank-you-page {

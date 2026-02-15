@@ -15,7 +15,6 @@
     });
   };
 
-  /* ================= LOGIN ================= */
   const loginValidator = createValidator('#login-form');
   if (loginValidator) {
     loginValidator
@@ -32,32 +31,30 @@
       });
   }
 
-  /* ================= SIGNUP ================= */
   const signupValidator = createValidator('#signup-form');
   if (signupValidator) {
     signupValidator
-      .addField('[name="fullname"]', [
-        { rule: 'required', errorMessage: 'الاسم الكامل مطلوب' },
-        { rule: 'minLength', value: 3, errorMessage: 'الاسم يجب أن يكون 3 أحرف على الأقل' },
-      ])
       .addField('[name="email"]', [
         { rule: 'required', errorMessage: 'البريد الإلكتروني مطلوب' },
         { rule: 'email', errorMessage: 'الرجاء إدخال بريد إلكتروني صحيح' },
       ])
       .addField('[name="phone"]', [
         { rule: 'required', errorMessage: 'رقم الجوال مطلوب' },
-        { rule: 'minLength', value: 9, errorMessage: 'رقم الجوال غير صحيح' },
-        { rule: 'maxLength', value: 15, errorMessage: 'رقم الجوال غير صحيح' },
+        {
+          rule: 'customRegexp',
+          value: /^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$/,
+          errorMessage: 'رقم الجوال غير صحيح (مثال: 05xxxxxxxx)',
+        },
       ])
       .addField('[name="password"]', [
         { rule: 'required', errorMessage: 'كلمة المرور مطلوبة' },
         { rule: 'minLength', value: 6, errorMessage: 'كلمة المرور يجب أن تكون 6 أحرف على الأقل' },
       ])
       .addField('[name="confirm_password"]', [
-        { rule: 'required', errorMessage: 'تأكيد كلمة المرور مطلوب' },
+        { rule: 'required', errorMessage: 'إعادة كلمة المرور مطلوبة' },
         {
           validator: (value, fields) =>
-            value === fields['[name="password"]']?.elem?.value,
+            value === (fields['[name="password"]'] && fields['[name="password"]'].elem ? fields['[name="password"]'].elem.value : ''),
           errorMessage: 'كلمتا المرور غير متطابقتين',
         },
       ])
@@ -66,7 +63,6 @@
       });
   }
 
-  /* ================= FORGET PASSWORD ================= */
   const forgetValidator = createValidator('#forget-form');
   if (forgetValidator) {
     forgetValidator
@@ -79,43 +75,35 @@
       });
   }
 
-  /* ================= CONTACT ================= */
   const contactValidator = createValidator('#contact-form');
   if (contactValidator) {
     contactValidator
-      .addField('[name="email"]', [
-        { rule: 'required', errorMessage: 'البريد الإلكتروني مطلوب' },
-        { rule: 'email', errorMessage: 'الرجاء إدخال بريد إلكتروني صحيح' },
-      ])
       .addField('[name="name"]', [
         { rule: 'required', errorMessage: 'الاسم مطلوب' },
         { rule: 'minLength', value: 3, errorMessage: 'الاسم يجب أن يكون 3 أحرف على الأقل' },
       ])
-      .addField('[name="subject"]', [
-        { rule: 'required', errorMessage: 'عنوان الرسالة مطلوب' },
-        { rule: 'minLength', value: 3, errorMessage: 'العنوان يجب أن تكون 3 أحرف على الأقل' },
+      .addField('[name="email"]', [
+        { rule: 'required', errorMessage: 'البريد الإلكتروني مطلوب' },
+        { rule: 'email', errorMessage: 'الرجاء إدخال بريد إلكتروني صحيح' },
+      ])
+      .addField('[name="phone"]', [
+        { rule: 'required', errorMessage: 'رقم الهاتف مطلوب' },
+        {
+          rule: 'customRegexp',
+          value: /^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$/,
+          errorMessage: 'رقم الهاتف غير صحيح (مثال: 05xxxxxxxx)',
+        },
       ])
       .addField('[name="message"]', [
         { rule: 'required', errorMessage: 'الرسالة مطلوبة' },
         { rule: 'minLength', value: 10, errorMessage: 'الرسالة يجب أن تكون 10 أحرف على الأقل' },
       ])
-      .addField('[name="phone"]', [
-        {
-          rule: 'customRegexp',
-          value: /^[0-9]*$/,
-          errorMessage: 'رقم الهاتف يجب أن يحتوي على أرقام فقط',
-        },
-        {
-          rule: 'customRegexp',
-          value: /^05[0-9]*$/,
-          errorMessage: 'رقم الهاتف يجب أن يبدأ ب 05',
-        },
-      ])
       .onSuccess(() => {
-        window.location.href = '../contact-message/index.html';
+        const isContactPage = window.location.pathname.replace(/\\/g, '/').indexOf('contact') !== -1;
+        window.location.href = isContactPage ? '../contact/index.html' : '../contact/index.html';
       });
   }
-  /* ================= CUSTOMER INFO ================= */
+
   const paymentValidator = createValidator('#payment-customer-form');
   if (paymentValidator) {
     paymentValidator
@@ -151,7 +139,6 @@
       ]);
   }
 
-  /* ================= CREDIT CARD ================= */
   const creditCardValidator = createValidator('#credit-card-form');
   if (creditCardValidator) {
     creditCardValidator
@@ -181,7 +168,6 @@
       ]);
   }
 
-  /* ================= STC PAY ================= */
   const stcPayValidator = createValidator('#stc-pay-form');
   if (stcPayValidator) {
     stcPayValidator.addField('[name="stc-mobile"]', [
@@ -194,7 +180,6 @@
     ]);
   }
 
-  /* ================= PROFILE EDIT ================= */
   const profileValidator = createValidator('#profile-form');
   if (profileValidator) {
     profileValidator
@@ -218,29 +203,20 @@
         { rule: 'required', errorMessage: 'تاريخ الميلاد مطلوب' },
       ])
       .onSuccess((event) => {
-        // Handle successful save (e.g., show toast, update read-only fields, exit edit mode)
+
         console.log('Profile updated');
-        // We can dispatch a custom event or call a global function if needed, 
-        // but the form submission is handled in the inline script or we can prevent default here.
-        // Since createValidator likely doesn't prevent default automatically unless we tell it to,
-        // or JustValidate handles it.
-        // Actually, JustValidate's onSuccess receives the event.
-        // We'll handle the UI update in the page script by listening to submit or relying on this.
-        // For now, let's just let it be valid.
+
       });
   }
 
-  /* ================= FINAL COMPLETE BUTTON ================= */
   const completeBtn = document.getElementById('complete-order-btn');
   if (completeBtn) {
     completeBtn.addEventListener('click', async (e) => {
       e.preventDefault();
 
-      // 1. Validate Customer form
       const isCustomerValid = await paymentValidator.revalidate();
       if (!isCustomerValid) return;
 
-      // 2. Identify Active Payment Method and validate it
       const activeMethod = document.querySelector('.payment-option.active');
       let isPaymentValid = false;
 
@@ -250,10 +226,108 @@
         isPaymentValid = await stcPayValidator.revalidate();
       }
 
-      // 3. Final Step
       if (isPaymentValid) {
-        window.location.href = '../thank-you/index.html';
+        window.location.href = '../success/index.html';
       }
     });
+  }
+
+  const bookingStep2Validator = createValidator('#booking-step2-form');
+  if (bookingStep2Validator) {
+    bookingStep2Validator
+      .addField('[name="start-date"]', [
+        { rule: 'required', errorMessage: 'تاريخ البدء مطلوب' },
+      ])
+      .onSuccess((e) => {
+        e.target.submit();
+      });
+  }
+
+  const bookingStep3Validator = createValidator('#booking-step3-form');
+  if (bookingStep3Validator) {
+    bookingStep3Validator
+      .addField('[name="name"]', [
+        { rule: 'required', errorMessage: 'الاسم الكامل مطلوب' },
+        { rule: 'minLength', value: 3, errorMessage: 'الاسم يجب أن يكون 3 أحرف على الأقل' },
+      ])
+      .addField('[name="phone"]', [
+        { rule: 'required', errorMessage: 'رقم الجوال مطلوب' },
+        {
+          rule: 'customRegexp',
+          value: /^(05\d{8}|\+9665\d{8}|009665\d{8}|9665\d{8})$/,
+          errorMessage: 'رقم الجوال غير صحيح',
+        },
+      ])
+      .addField('[name="email"]', [
+        { rule: 'required', errorMessage: 'البريد الإلكتروني مطلوب' },
+        { rule: 'email', errorMessage: 'الرجاء إدخال بريد إلكتروني صحيح' },
+      ])
+      .onSuccess((e) => {
+        e.target.submit();
+      });
+  }
+
+  const bookingStep4Form = document.querySelector('#booking-step4-form');
+  if (bookingStep4Form) {
+    const cardNumInput = bookingStep4Form.querySelector('[name="card-number"]');
+    if (cardNumInput) {
+      const bookingStep4Validator = createValidator('#booking-step4-form');
+      if (bookingStep4Validator) {
+        const isCardRequired = () => {
+          const pm = bookingStep4Form.querySelector('input[name="payment_method"]:checked');
+          return pm && pm.value === 'credit_card';
+        };
+        bookingStep4Validator
+          .addField('[name="card-number"]', [
+            {
+              validator: (value) => {
+                if (!isCardRequired()) return true;
+                const digits = (value || '').replace(/\s/g, '');
+                return digits.length === 16 && /^\d{16}$/.test(digits);
+              },
+              errorMessage: 'رقم البطاقة غير صحيح (16 رقم)',
+            },
+          ])
+          .addField('[name="card-holder"]', [
+            { validator: (value) => !isCardRequired() || (value && value.length >= 3), errorMessage: 'اسم حامل البطاقة مطلوب (3 أحرف على الأقل)' },
+          ])
+          .addField('[name="card-expiry"]', [
+            { validator: (value) => !isCardRequired() || (value && /^(0[1-9]|1[0-2])\/[0-9]{2}$/.test(value)), errorMessage: 'تاريخ الانتهاء MM/YY' },
+          ])
+          .addField('[name="card-cvv"]', [
+            { validator: (value) => !isCardRequired() || (value && /^\d{3}$/.test(value)), errorMessage: 'CVV 3 أرقام فقط' },
+          ])
+          .onSuccess((e) => { e.target.submit(); });
+      }
+    } else {
+      const bookingStep4Validator = createValidator('#booking-step4-form');
+      if (bookingStep4Validator) {
+        bookingStep4Validator.onSuccess((e) => { e.target.submit(); });
+      }
+    }
+  }
+
+  const newAddressValidator = createValidator('#new-address-form');
+  if (newAddressValidator) {
+    newAddressValidator
+      .addField('[name="address_label"]', [
+        { rule: 'required', errorMessage: 'عنوان المكان مطلوب' },
+        { rule: 'minLength', value: 2, errorMessage: 'عنوان المكان قصير جداً' },
+      ])
+      .addField('[name="neighborhood"]', [
+        { rule: 'required', errorMessage: 'الحي مطلوب' },
+        { rule: 'minLength', value: 2, errorMessage: 'الحي قصير جداً' },
+      ])
+      .addField('[name="street"]', [
+        { rule: 'required', errorMessage: 'اسم الشارع مطلوب' },
+        { rule: 'minLength', value: 2, errorMessage: 'اسم الشارع قصير جداً' },
+      ])
+      .addField('[name="building"]', [
+        { rule: 'required', errorMessage: 'رقم المبنى مطلوب' },
+        { rule: 'minLength', value: 1, errorMessage: 'رقم المبنى مطلوب' },
+      ])
+      .onSuccess(() => {
+        document.getElementById('new-address-form-container').style.display = 'none';
+      });
   }
 })();

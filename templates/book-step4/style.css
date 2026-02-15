@@ -52,15 +52,17 @@
 /* Icons Colors (Mimic Image) */
 /* Pay on Delivery - Greenish */
 .payment-option:nth-child(1) .payment-icon {
-    color: #4CAF50;
+  color: #4CAF50;
 }
+
 /* Bank Transfer - Blueish */
 .payment-option:nth-child(2) .payment-icon {
-    color: #2196F3;
+  color: #2196F3;
 }
+
 /* Credit Card - Purplish/Dark */
 .payment-option:nth-child(3) .payment-icon {
-    color: #3F51B5;
+  color: #3F51B5;
 }
 
 
@@ -68,7 +70,8 @@
 .check-circle {
   position: absolute;
   top: 12px;
-  right: 12px; /* RTL top-right */
+  right: 12px;
+  /* RTL top-right */
   width: 24px;
   height: 24px;
   background-color: var(--y-color-secondary);
@@ -83,12 +86,13 @@
   transition: all 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
 }
 
-.payment-option input:checked + .payment-card-content {
+.payment-option input:checked+.payment-card-content {
   border-color: var(--y-color-secondary);
-  background-color: #FFF8F3; /* Light orange tint */
+  background-color: #FFF8F3;
+  /* Light orange tint */
 }
 
-.payment-option input:checked + .payment-card-content .check-circle {
+.payment-option input:checked+.payment-card-content .check-circle {
   opacity: 1;
   transform: scale(1);
 }
@@ -115,16 +119,15 @@
 .details-title {
   font-size: var(--y-font-m);
   font-weight: var(--y-text-b);
-  color: var(--y-color-secondary); /* Green in image? text says 'Card Details' in green/teal */
-  /* Wait, image header 'Card Details' is Dark Green/Teal */
-  color: var(--y-color-primary-dark); 
+  color: var(--y-color-secondary);
+  color: var(--y-color-primary-dark);
   display: flex;
   align-items: center;
   gap: var(--y-space-8);
 }
 
 .details-title i {
-    color: #FF9F43; /* Icon orange */
+  color: #FF9F43;
 }
 
 /* Bank Transfer Styles */
@@ -222,61 +225,49 @@
   gap: var(--y-space-16);
 }
 
-/* LTR Inputs for Numbers */
 .ltr-input {
   direction: ltr;
-  text-align: right; /* RTL placeholder aligns right usually, but typing is LTR */
+  text-align: right;
 }
-/* If user types numbers, LTR direction is better, but alignment in RTL form... 
-   In the image, card number is center/left aligned? No, placeholder is right aligned.
-   Let's keep standard input styles but ensure digits don't get messed up.
-*/
 
-/* Credit Card Visual */
 .credit-card-visual {
-  background-color: #2F5C55; /* Dark Green */
+  background-color: var(--y-color-primary);
   border-radius: 16px;
   padding: 32px;
   color: white;
   margin-top: var(--y-space-24);
   position: relative;
   overflow: hidden;
-  box-shadow: 0 10px 20px rgba(47, 92, 85, 0.3);
-  /* Background pattern/texture if needed, simple gradient for now */
-  background: linear-gradient(135deg, #2F5C55 0%, #1e3c38 100%);
+  box-shadow: var(--y-color-shadow-card);
+  background: linear-gradient(135deg, var(--y-color-primary) 0%, var(--y-color-primary-dark) 100%);
   min-height: 220px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
 }
 
-/* Circles Overlay */
 .credit-card-visual::before {
-    /* Top Right Circle */
-    content: '';
-    position: absolute;
-    top: -50px;
-    right: -50px; /* Right in RTL is visual Right */
-    /* Wait, RTL transforms 'right' to 'left'? No, CSS 'right' is always physical right unless transformed */
-    /* Let's assume standard CSS positioning: right is right side of screen */
-    width: 200px;
-    height: 200px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 50%;
-    z-index: 1;
+  content: '';
+  position: absolute;
+  top: -50px;
+  right: -50px;
+  width: 200px;
+  height: 200px;
+  background: var(--y-color-white-10);
+  border-radius: 50%;
+  z-index: 1;
 }
 
 .credit-card-visual::after {
-    /* Bottom Left Circle */
-    content: '';
-    position: absolute;
-    bottom: -60px;
-    left: -60px;
-    width: 180px;
-    height: 180px;
-    background: rgba(255,255,255,0.05);
-    border-radius: 50%;
-    z-index: 1;
+  content: '';
+  position: absolute;
+  bottom: -60px;
+  left: -60px;
+  width: 180px;
+  height: 180px;
+  background: var(--y-color-white-10);
+  border-radius: 50%;
+  z-index: 1;
 }
 
 .card-top {
@@ -297,7 +288,7 @@
 .card-type-icon {
   font-size: 24px;
   opacity: 0.9;
-  color: #FFD700; /* Goldish for the icon/chip look */
+  color: var(--y-color-border-white);
 }
 
 .card-number-display {
@@ -305,12 +296,11 @@
   letter-spacing: 4px;
   font-family: sans-serif;
   margin-bottom: 20px;
-  text-align: right; /* Visual right */
-  /* In RTL text-align: right is default? No start. Start is Right in RTL. */
-  /* But dots are just dots. */
-  direction: ltr; /* Force LTR so dots align correctly? */
+  text-align: right;
+
+  direction: ltr;
   display: flex;
-  justify-content: flex-end; /* Align to right */
+  justify-content: flex-end;
   gap: 12px;
   opacity: 0.9;
   position: relative;
@@ -318,9 +308,9 @@
 }
 
 .card-number-display span {
-    font-size: 40px;
-    line-height: 1;
-    margin-top: -10px; /* Adjust vertical alignment of dots */
+  font-size: 40px;
+  line-height: 1;
+  margin-top: -10px;
 }
 
 .card-bottom {
@@ -338,20 +328,13 @@
 }
 
 .card-info-group.right {
-    text-align: right; /* RTL default */
-    align-items: flex-start; /* Start is Right in RTL context? No, flex-start is Right in RTL. */
-    /* Let's be specific */
+  text-align: right;
+  align-items: flex-start;
 }
 
 .card-info-group.left {
-    text-align: left;
-    align-items: flex-end; /* Align to left visually? */
-    /* If flex direction is row (RTL), left item is the last item visually? No first item is Right. */
-    /* Wait, justify-content: space-between handles the spacing. */
-    /* Item 1 (Right): align-items: flex-start (Right side) */
-    /* Item 2 (Left): align-items: flex-end (Left side) ?? No, alignment is cross axis. */
-    
-    /* Let's just use text-align */
+  text-align: left;
+  align-items: flex-end;
 }
 
 .card-label {
@@ -369,8 +352,8 @@
 
 /* Security Note */
 .security-note {
-  background-color: #F4F8F8;
-  border: 1px solid #E0E4E4;
+  background-color: var(--y-color-bg-subtle);
+  border: 1px solid var(--y-color-border);
   border-radius: 12px;
   padding: 16px;
   display: flex;
@@ -381,7 +364,7 @@
 
 .security-icon {
   font-size: 28px;
-  color: #2F5C55;
+  color: var(--y-color-primary);
   display: flex;
   align-items: center;
   justify-content: center;
@@ -390,7 +373,7 @@
 .security-text h3 {
   font-size: 16px;
   font-weight: bold;
-  color: #2F5C55;
+  color: var(--y-color-primary);
   margin-bottom: 4px;
   display: flex;
   align-items: center;
@@ -398,13 +381,13 @@
 }
 
 .lock-icon {
-  color: #D4AF37; /* Gold/Lock color */
+  color: var(--y-color-secondary);
   font-size: 14px;
 }
 
 .security-text p {
   font-size: 13px;
-  color: #666;
+  color: var(--y-color-txt);
   line-height: 1.5;
   margin: 0;
 }
@@ -412,5 +395,26 @@
 @media (max-width: 768px) {
   .payment-methods-grid {
     grid-template-columns: 1fr;
+    gap: var(--y-space-12);
+  }
+
+  .payment-option .payment-card-content {
+    padding: var(--y-space-16);
+    border-radius: var(--y-radius-s);
+  }
+}
+
+@media (max-width: 480px) {
+  .payment-methods-grid {
+    gap: var(--y-space-8);
+  }
+
+  .payment-option .payment-card-content {
+    padding: var(--y-space-12);
+    border-radius: var(--y-radius-xs);
+  }
+
+  .payment-title {
+    font-size: 14px;
   }
 }

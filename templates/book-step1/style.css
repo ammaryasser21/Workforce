@@ -49,7 +49,7 @@
 }
 
 /* Selected State */
-.service-type-option input:checked + .service-content {
+.service-type-option input:checked+.service-content {
   border-color: var(--y-color-secondary);
   background-color: #FFF8F3;
   box-shadow: 0 0 0 1px var(--y-color-secondary);
@@ -133,8 +133,25 @@
   box-shadow: 0 0 0 2px var(--y-color-secondary-subtle);
 }
 
-@media (max-width: 600px) {
+@media (max-width: 768px) {
   .service-types-grid {
     grid-template-columns: 1fr;
+    gap: var(--y-space-16);
+  }
+
+  .service-option-card {
+    padding: var(--y-space-20);
+    border-radius: var(--y-radius-s);
+  }
+}
+
+@media (max-width: 480px) {
+  .service-types-grid {
+    gap: var(--y-space-12);
+  }
+
+  .service-option-card {
+    padding: var(--y-space-16);
+    border-radius: var(--y-radius-xs);
   }
 }

@@ -45,13 +45,14 @@ textarea {
     border-color: var(--y-color-primary);
     box-shadow: 0 0 0 3px color-mix(in oklab, var(--y-color-primary) 20%, transparent);
 }
+
 .form-input:invalid {
     border-color: var(--y-color-danger);
 }
 
 .form-input:invalid:focus {
     border-color: var(--y-color-danger);
-    box-shadow: 0 0 0 var(--y-space-4) rgba(239, 68, 68, 0.1);
+    box-shadow: 0 0 0 var(--y-space-4) var(--y-dash-subtle-danger);
 }
 
 .is-invalid {
@@ -59,7 +60,7 @@ textarea {
 }
 
 .is-invalid:focus {
-    box-shadow: 0 0 0 3px rgba(239, 68, 68, 0.2) !important;
+    box-shadow: 0 0 0 3px var(--y-color-error) !important;
 }
 
 .validation-error-label {
@@ -103,7 +104,6 @@ textarea {
     gap: var(--y-space-12);
 }
 
-
 .custom-checkbox {
     appearance: none;
     -webkit-appearance: none;
@@ -137,7 +137,7 @@ textarea {
     left: 50%;
     transform: translate(-50%, -50%);
     color: var(--y-color-white);
-    font-size: 11px;
+    font-size: var(--y-font-11);
 }
 
 .settings-form {
@@ -157,7 +157,6 @@ textarea {
     flex-wrap: wrap;
     gap: var(--y-space-12);
 }
-
 
 .upload-box {
     width: 100%;
@@ -205,7 +204,7 @@ textarea {
     gap: var(--y-space-8);
 }
 
-.form-row{
+.form-row {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: var(--y-space-16);

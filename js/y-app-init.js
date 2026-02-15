@@ -62,7 +62,6 @@
     });
   };
 
-
   const loadFragment = async (selector, href) => {
     const host = document.querySelector(selector);
     if (!host) return null;
