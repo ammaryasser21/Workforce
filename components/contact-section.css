@@ -99,13 +99,6 @@
     gap: var(--y-space-20);
   }
 
-  .contact-info-panel {
-    order: 1;
-  }
-
-  .contact-form-panel {
-    order: 2;
-  }
 
   .contact-info-card-dark {
     padding: var(--y-space-24);

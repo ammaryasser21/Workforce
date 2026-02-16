@@ -760,4 +760,21 @@ body {
   .steps-grid {
     gap: var(--y-space-8);
   }
+  .total-value {
+    font-size: var(--y-font-l);
+  }
+  .total-label {
+    font-size: var(--y-font-s);
+  }
+  .customer-grid,.booking-grid {
+    grid-template-columns: repeat(1, 1fr);
+  }
+  .worker-image-container {
+    width: 112px;
+    height: 118px;
+}
+.worker-name {
+  font-size: var(--y-font-m);
+  margin-bottom: 0;
+}
 }

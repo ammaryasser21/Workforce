@@ -56,8 +56,23 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (durationInput) {
             durationInput.addEventListener('input', handleQuantityChange);
+            durationInput.addEventListener('blur', function () {
+                const val = parseInt(durationInput.value, 10);
+                const config = services[currentService];
+                const minVal = Math.max(1, config.min);
+                if (isNaN(val) || val < minVal || val < 1) {
+                    quantity = minVal;
+                    durationInput.value = minVal;
+                    updateUI();
+                }
+            });
 
-            quantity = parseInt(durationInput.value) || 1;
+            quantity = Math.max(1, parseInt(durationInput.value, 10) || 1);
+            const configInit = services[currentService];
+            if (quantity < configInit.min) {
+                quantity = configInit.min;
+                durationInput.value = quantity;
+            }
         }
 
         const checkedRadio = document.querySelector('input[name="service_type"]:checked');
@@ -78,9 +93,10 @@ document.addEventListener('DOMContentLoaded', function () {
 
         if (durationInput) {
             durationInput.min = config.min;
+            durationInput.setAttribute('title', 'الحد الأدنى: ' + (config.min === 2 ? '2 ساعات' : config.min === 1 ? (config.unit === 'يوم' ? '1 يوم' : config.unit === 'شهر' ? '1 شهر' : '1 أسبوع') : config.min + ' ' + config.plural));
 
-            if (quantity < config.min) {
-                quantity = config.min;
+            if (quantity < config.min || quantity < 1) {
+                quantity = Math.max(1, config.min);
                 durationInput.value = quantity;
             }
         }
@@ -89,16 +105,21 @@ document.addEventListener('DOMContentLoaded', function () {
     }
 
     function handleQuantityChange(e) {
-        const val = parseInt(e.target.value);
+        const raw = e.target.value;
+        const val = parseInt(raw, 10);
         const config = services[currentService];
+        const minVal = Math.max(1, config.min);
 
-        if (val >= config.min) {
-            quantity = val;
+        if (raw === '' || isNaN(val) || val < minVal || val < 1) {
+            quantity = minVal;
+            if (durationInput) {
+                durationInput.value = minVal;
+            }
             updateUI();
-        } else if (e.target.value !== '') {
-
-
+            return;
         }
+        quantity = val;
+        updateUI();
     }
 
     function updateUI() {
@@ -107,6 +128,19 @@ document.addEventListener('DOMContentLoaded', function () {
         const basePrice = config.price * quantity;
         const vat = basePrice * 0.15;
         const total = basePrice + vat;
+
+        // Save to localStorage
+        const bookingData = {
+            serviceType: currentService,
+            serviceName: config.name,
+            quantity: quantity,
+            unit: config.unit,
+            plural: config.plural,
+            basePrice: basePrice,
+            vat: vat,
+            total: total
+        };
+        localStorage.setItem('booking_step1', JSON.stringify(bookingData));
 
         if (summaryServiceType) summaryServiceType.textContent = config.name;
 

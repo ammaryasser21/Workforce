@@ -163,6 +163,18 @@
   border: 1px solid rgba(239, 68, 68, 0.4);
 }
 
+.notification-toggle-btn {
+  cursor: pointer;
+  transition: all 0.2s ease;
+  border: none;
+  font-family: inherit;
+}
+
+.notification-toggle-btn:hover {
+  opacity: 0.9;
+  transform: translateY(-1px);
+}
+
 .mark-read-btn {
   background-color: var(--y-color-orange-50);
   color: var(--y-color-orange-900);
@@ -320,6 +332,7 @@
   align-items: center;
   background-color: white;
   transition: all 0.2s ease;
+  position: relative;
 }
 
 .order-card:hover {
@@ -332,6 +345,7 @@
   align-items: flex-start;
   gap: 16px;
   flex: 2;
+  width: 100%;
 }
 
 .worker-avatar {
@@ -352,6 +366,7 @@
   display: flex;
   flex-direction: column;
   gap: 6px;
+  width:  100%;
 }
 
 .worker-name {
@@ -367,10 +382,16 @@
 }
 
 .order-meta-row {
-  display: flex;
+  display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    align-items: center;
+    gap: 12px;
+    margin-top: 4px;
+    width: 100%;
   align-items: center;
   gap: 12px;
   margin-top: 4px;
+
 }
 
 .order-date {
@@ -379,7 +400,7 @@
   display: flex;
   align-items: center;
   gap: 6px;
-  direction: ltr;
+
 }
 
 .order-number {
@@ -424,7 +445,7 @@
   display: flex;
   align-items: center;
   gap: 8px;
-  direction: ltr;
+
 }
 
 .order-status-section {
@@ -443,6 +464,11 @@
   font-size: var(--y-font-13);
   font-weight: 600;
   display: inline-block;
+  position:absolute;
+    top: 16px;
+    left: 16px;
+    right: auto;
+    
 }
 
 .status-pill.completed {
@@ -465,12 +491,11 @@
 
 .order-price {
   font-size: var(--y-font-s);
-  font-weight: 700;
   color: var(--y-color-primary);
   display: flex;
   align-items: center;
   gap: 8px;
-  direction: ltr;
+
 }
 
 .order-price i {
@@ -663,6 +688,9 @@
     padding-top: 16px;
     border-top: 1px solid var(--y-color-border-lighter);
   }
+  .order-meta-row {
+    grid-template-columns: 1fr;
+  }
 
   .order-time-section {
     padding-right: 0;
@@ -730,8 +758,6 @@
 
   .order-info-section {
     flex-direction: column;
-    align-items: center;
-    text-align: center;
   }
 
   .worker-avatar {

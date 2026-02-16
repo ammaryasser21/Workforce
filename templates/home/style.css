@@ -331,7 +331,6 @@ input:checked+.slider:before {
 }
 
 .why-us-section {
-  background-color: var(--y-color-header-footer);
   padding-block: var(--y-space-40);
 }
 

@@ -280,8 +280,9 @@ header .user-nav i {
   }
 
   header .logo img {
-    width: 80px;
-  }
+    width: 70px;
+    padding: var(--y-space-12);
+}
 
   .mobile-menu {
     padding: var(--y-space-16) var(--y-space-16) var(--y-space-20);

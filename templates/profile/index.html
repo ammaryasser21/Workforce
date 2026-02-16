@@ -69,16 +69,18 @@
                 <i class="fa-regular fa-bell"></i>
                 <h2>الإشعارات</h2>
               </div>
-              <div class="header-actions">
-                <span class="status-badge"><i class="fa-regular fa-bell"></i> الإشعارات مفعلة</span>
-                <button class="mark-read-btn">
+              <div class="header-actions" id="notifications-header-actions">
+                <button type="button" class="status-badge notification-toggle-btn" id="notification-toggle-btn">
+                  <i class="fa-regular fa-bell"></i> الإشعارات مفعلة
+                </button>
+                <button class="mark-read-btn" id="mark-read-btn">
                   <i class="fa-solid fa-check-double"></i>
                   تحديد الكل كمقروء
                 </button>
               </div>
             </div>
 
-            <div class="notifications-list">
+            <div class="notifications-list" id="notifications-list">
               <div class="notification-item unread">
                 <div class="notif-indicator"></div>
                 <div class="notif-content">
@@ -105,6 +107,18 @@
                 </div>
               </div>
             </div>
+
+            <div class="notifications-disabled-card" id="notifications-disabled-card" style="display: none;">
+              <div class="notifications-disabled-icon">
+                <i class="fa-solid fa-bell-slash"></i>
+              </div>
+              <h3 class="notifications-disabled-title">الإشعارات معطلة</h3>
+              <p class="notifications-disabled-desc">لن تتلقى أي إشعارات حول الحجوزات أو العروض الخاصة</p>
+              <button type="button" class="notifications-enable-btn" id="notifications-enable-btn">
+                <i class="fa-solid fa-bell"></i>
+                تفعيل الإشعارات
+              </button>
+            </div>
           </div>
         </div>
         <div class="tab-content" id="orders-tab">
@@ -126,7 +140,13 @@
                     <h3 class="worker-name">فاطمة الزهراء</h3>
                     <span class="service-type">حجز يومي</span>
                     <div class="order-meta-row">
-                      <span class="order-date"><i class="fa-regular fa-calendar"></i> 11 - 8 - 2025</span>
+                      <span class="order-price"><i class="fa-regular fa-calendar"></i> 11 - 8 - 2025</span><span class="order-price">
+                        <i class="fa-regular fa-clock"></i>
+                        09:00 
+                      </span><span class="order-price">
+                        <i class="fa-solid fa-wallet"></i>
+                          287.5 ر.س 
+                        </span>
                     </div>
                     <div class="order-number">رقم الطلب: BK123456</div>
                     <div class="user-rating">
@@ -141,13 +161,10 @@
                     </div>
                   </div>
                 </div>
-                <div class="order-time-section">
-                  <span class="time-value">09:00 <i class="fa-regular fa-clock"></i></span>
-                </div>
-                <div class="order-status-section">
+                
+               
                   <span class="status-pill completed">مكتمل</span>
-                  <span class="order-price">287.5 ر.س <i class="fa-solid fa-wallet"></i></span>
-                </div>
+                
               </div>
               <div class="order-card">
                 <div class="order-info-section">
@@ -158,7 +175,13 @@
                     <h3 class="worker-name">فاطمة الزهراء</h3>
                     <span class="service-type">حجز يومي</span>
                     <div class="order-meta-row">
-                      <span class="order-date"><i class="fa-regular fa-calendar"></i> 11 - 8 - 2025</span>
+                      <span class="order-price"><i class="fa-regular fa-calendar"></i> 11 - 8 - 2025</span><span class="order-price">
+                        <i class="fa-regular fa-clock"></i>
+                        09:00 
+                      </span><span class="order-price">
+                        <i class="fa-solid fa-wallet"></i>
+                          287.5 ر.س 
+                        </span>
                     </div>
                     <div class="order-number">رقم الطلب: BK123456</div>
                     <div class="user-rating">
@@ -173,13 +196,10 @@
                     </div>
                   </div>
                 </div>
-                <div class="order-time-section">
-                  <span class="time-value">09:00 <i class="fa-regular fa-clock"></i></span>
-                </div>
-                <div class="order-status-section">
+                
+               
                   <span class="status-pill in-progress">جاري التنفيذ</span>
-                  <span class="order-price">287.5 ر.س <i class="fa-solid fa-wallet"></i></span>
-                </div>
+                
               </div>
               <div class="order-card">
                 <div class="order-info-section">
@@ -190,7 +210,13 @@
                     <h3 class="worker-name">فاطمة الزهراء</h3>
                     <span class="service-type">حجز يومي</span>
                     <div class="order-meta-row">
-                      <span class="order-date"><i class="fa-regular fa-calendar"></i> 11 - 8 - 2025</span>
+                      <span class="order-price"><i class="fa-regular fa-calendar"></i> 11 - 8 - 2025</span><span class="order-price">
+                        <i class="fa-regular fa-clock"></i>
+                        09:00 
+                      </span><span class="order-price">
+                        <i class="fa-solid fa-wallet"></i>
+                          287.5 ر.س 
+                        </span>
                     </div>
                     <div class="order-number">رقم الطلب: BK123456</div>
                     <div class="user-rating">
@@ -205,13 +231,11 @@
                     </div>
                   </div>
                 </div>
-                <div class="order-time-section">
-                  <span class="time-value">09:00 <i class="fa-regular fa-clock"></i></span>
-                </div>
-                <div class="order-status-section">
+                
+
                   <span class="status-pill pending">قيد الانتظار</span>
-                  <span class="order-price">287.5 ر.س <i class="fa-solid fa-wallet"></i></span>
-                </div>
+                  
+                
               </div>
             </div>
           </div>
@@ -374,7 +398,7 @@
               </div>
 
               <div class="profile-actions view-actions">
-                <button type="button" class="logout-btn">
+                <button type="button" class="logout-btn" onclick="window.location.href='../login/index.html'">
                   <i class="fa-solid fa-arrow-right-from-bracket"></i>
                   تسجيل الخروج
                 </button>
@@ -402,71 +426,9 @@
   <script src="https://unpkg.com/just-validate@4.3.0/dist/just-validate.production.min.js"></script>
   <script src="../../js/form-validation.js"></script>
   <script src="../../js/y-app-init.js"></script>
+  
   <script src="../../js/dropdown.js"></script>
-  <script>
-    function switchTab(tabId) {
-      // Remove active class from all tab buttons
-      document.querySelectorAll('.tab-btn').forEach(btn => {
-        btn.classList.remove('active');
-      });
-
-      // Add active class to clicked button
-      // Find the button that called this function
-      const clickedBtn = event.currentTarget;
-      clickedBtn.classList.add('active');
-
-      // Hide all tab contents
-      document.querySelectorAll('.tab-content').forEach(content => {
-        content.classList.remove('active');
-      });
-
-      // Show the selected tab content
-      const selectedTab = document.getElementById(tabId + '-tab');
-      if (selectedTab) {
-        selectedTab.classList.add('active');
-      }
-    }
-
-    document.addEventListener('DOMContentLoaded', function () {
-      const profileForm = document.getElementById('profile-form');
-      const editBtn = document.querySelector('.edit-profile-btn');
-      const cancelBtn = document.getElementById('cancel-edit-btn');
-
-      if (editBtn && profileForm) {
-        editBtn.addEventListener('click', function () {
-          profileForm.classList.add('editing');
-          editBtn.style.display = 'none';
-        });
-      }
-
-      if (cancelBtn && profileForm) {
-        cancelBtn.addEventListener('click', function () {
-          profileForm.classList.remove('editing');
-          editBtn.style.display = 'flex';
-        });
-      }
-
-      // Address Form Toggle
-      const addAddressBtn = document.querySelector('.add-address-btn');
-      const newAddressContainer = document.getElementById('new-address-form-container');
-      const addressesList = document.getElementById('addresses-list');
-      const cancelAddressBtn = document.getElementById('cancel-address-btn');
-
-      if (addAddressBtn && newAddressContainer && addressesList && cancelAddressBtn) {
-        addAddressBtn.addEventListener('click', function () {
-          newAddressContainer.style.display = 'block';
-          addressesList.style.display = 'none';
-          addAddressBtn.style.display = 'none';
-        });
-
-        cancelAddressBtn.addEventListener('click', function () {
-          newAddressContainer.style.display = 'none';
-          addressesList.style.display = 'grid';
-          addAddressBtn.style.display = 'flex';
-        });
-      }
-    });
-  </script>
+  <script src="../../js/profile.js"></script>  
 </body>
 
 </html>

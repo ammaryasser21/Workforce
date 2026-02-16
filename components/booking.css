@@ -100,9 +100,7 @@
     grid-template-columns: 1fr;
   }
 
-  .booking-sidebar {
-    order: -1;
-  }
+
 }
 
 @media (max-width: 768px) {
