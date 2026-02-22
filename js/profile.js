@@ -53,7 +53,20 @@ document.addEventListener('DOMContentLoaded', function () {
       addAddressBtn.style.display = 'flex';
     });
   }
+  var addressesGrid = document.getElementById('addresses-list');
+  if (addressesGrid) {
+    addressesGrid.addEventListener('click', function (e) {
+      var btn = e.target.closest('.set-default-btn');
+      if (!btn) return;
+      var card = btn.closest('.address-card');
+      if (!card || card.classList.contains('default')) return;
 
+      addressesGrid.querySelectorAll('.address-card').forEach(function (c) {
+        c.classList.remove('default');
+      });
+      card.classList.add('default');
+    });
+  }
   const notificationToggleBtn = document.getElementById('notification-toggle-btn');
   const notificationsList = document.getElementById('notifications-list');
   const notificationsDisabledCard = document.getElementById('notifications-disabled-card');

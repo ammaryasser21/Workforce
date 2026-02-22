@@ -583,8 +583,16 @@
   border-radius: var(--y-radius-xl);
   font-size: var(--y-font-xs);
   font-weight: 600;
+  display: none;
 }
 
+.address-card.default .default-badge {
+  display: inline-block;
+}
+
+.address-card.default .set-default-btn {
+  display: none;
+}
 .address-details {
   display: flex;
   flex-direction: column;
