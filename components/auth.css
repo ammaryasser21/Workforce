@@ -125,8 +125,8 @@ form .form-group textarea {
 
 form .form-group input:focus,
 form .form-group textarea:focus {
-  border-color: var(--y-color-secondary);
-  box-shadow: 0 0 0 3px color-mix(in oklab, var(--y-color-secondary) 20%, transparent);
+  border-color: var(--y-color-primary);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--y-color-primary) 20%, transparent);
   outline: none;
 }
 
@@ -163,9 +163,6 @@ form .form-group .password-input-wrapper {
   align-items: flex-start;
 }
 
-form .form-group input:invalid {
-  border-color: var(--y-color-danger);
-}
 
 form .form-group input:invalid:focus {
   border-color: var(--y-color-danger);
