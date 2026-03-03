@@ -61,7 +61,123 @@
       }
     });
   };
+  const getStoreSearchUrl = (query) => {
+    if (!query || !String(query).trim()) return null;
+    const q = String(query).trim();
+    try {
+      const path = window.location.pathname || "";
+      const lastSlash = path.lastIndexOf("/");
+      const currentDir = lastSlash > 0 ? path.substring(0, lastSlash) : "";
+      const baseDir = currentDir ? currentDir.substring(0, currentDir.lastIndexOf("/") + 1) : "";
+      const storePath = baseDir + "store/index.html";
+      const url = new URL(storePath, window.location.origin);
+      url.searchParams.set("q", q);
+      return url.pathname + url.search;
+    } catch (_) {
+      return "../store/index.html?q=" + encodeURIComponent(q);
+    }
+  };
 
+  const wireSearchToggle = (root = document) => {
+    const searchIconBtns = root.querySelectorAll(".y-header-search__icon-btn");
+    if (!searchIconBtns.length) return;
+
+    searchIconBtns.forEach((btn) => {
+      if (btn.dataset.wired === "true") return;
+      btn.dataset.wired = "true";
+
+      const searchContainer = btn.closest(".y-header-search");
+      if (searchContainer) {
+        const searchInput = searchContainer.querySelector(
+          ".y-header-search__input"
+        );
+        if (searchInput && !searchInput.dataset.enterWired) {
+          searchInput.dataset.enterWired = "true";
+          searchInput.addEventListener("keydown", (e) => {
+            if (e.key === "Enter") {
+              e.preventDefault();
+              const url = getStoreSearchUrl(searchInput.value);
+              if (url) window.location.href = url;
+            }
+          });
+        }
+      }
+
+      btn.addEventListener("click", (e) => {
+        e.preventDefault();
+        e.stopPropagation();
+
+        const searchContainer = btn.closest(".y-header-search");
+        if (!searchContainer) return;
+
+        const searchWrap = searchContainer.querySelector(
+          ".y-header-search__wrap"
+        );
+        const searchInput = searchContainer.querySelector(
+          ".y-header-search__input"
+        );
+
+        if (!searchWrap || !searchInput) return;
+
+        const query = searchInput.value.trim();
+        const url = getStoreSearchUrl(query);
+
+        if (url) {
+          window.location.href = url;
+          return;
+        }
+
+        const isActive = searchWrap.classList.contains(
+          "y-header-search--active"
+        );
+        if (isActive) {
+          searchWrap.classList.remove("y-header-search--active");
+          searchInput.blur();
+        } else {
+          searchWrap.classList.add("y-header-search--active");
+          setTimeout(() => {
+            searchInput.focus();
+          }, 100);
+        }
+      });
+    });
+  };
+
+  let searchCloseHandlersAdded = false;
+  const addSearchCloseHandlers = () => {
+    if (searchCloseHandlersAdded) return;
+    searchCloseHandlersAdded = true;
+
+    document.addEventListener("click", (e) => {
+      const searchContainers = document.querySelectorAll(".y-header-search");
+      searchContainers.forEach((container) => {
+        if (!container.contains(e.target)) {
+          const searchWrap = container.querySelector(".y-header-search__wrap");
+          if (
+            searchWrap &&
+            searchWrap.classList.contains("y-header-search--active")
+          ) {
+            searchWrap.classList.remove("y-header-search--active");
+            const input = searchWrap.querySelector(".y-header-search__input");
+            if (input) input.blur();
+          }
+        }
+      });
+    });
+
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        const activeSearchWraps = document.querySelectorAll(
+          ".y-header-search__wrap.y-header-search--active"
+        );
+        activeSearchWraps.forEach((wrap) => {
+          wrap.classList.remove("y-header-search--active");
+          const input = wrap.querySelector(".y-header-search__input");
+          if (input) input.blur();
+        });
+      }
+    });
+  };
   const loadFragment = async (selector, href) => {
     const host = document.querySelector(selector);
     if (!host) return null;
@@ -124,8 +240,10 @@
 
     if (headerHost) {
       wireMobileMenu(headerHost);
+      wireSearchToggle(headerHost);
     }
-
+    wireSearchToggle(document);
+    addSearchCloseHandlers();
     wireActiveLinks(document);
     wireFaqs(document);
     wirePasswordToggles(document);
